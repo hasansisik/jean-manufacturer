@@ -396,7 +396,8 @@ const az: Dictionary = {
     message: "Mesaj",
     messagePlaceholder: "Modellərinizi, parça, yuma, etiketləri təsvir edin…",
     submit: "Sorğunu göndər",
-    sent: "E-poçt tətbiqiniz hazır mesajla açılmalıdır. Açılmasa, bu ünvana yazın:",
+    sent: "Təşəkkür edirik — sorğunuz qəbul edildi. Tezliklə sizinlə əlaqə saxlayacağıq.",
+    error: "Xəta baş verdi. Yenidən cəhd edin və ya bu ünvana yazın:",
     subject: "Qiymət təklifi sorğusu",
   },
 
@@ -421,24 +422,6 @@ const az: Dictionary = {
     backToBlog: "Bloqa qayıt",
     postsIn: "Kateqoriya üzrə məqalələr:",
     emptyCategory: "Bu kateqoriyada hələ məqalə yoxdur.",
-    categories: {
-      "private-label": {
-        name: "Özəl brend",
-        description: "Özəl brend denim xəttini necə qurmaq və başlatmaq olar.",
-      },
-      "fabrics-washes": {
-        name: "Parçalar və yumalar",
-        description: "Denim parçaları, elastiklik səviyyələri, yumalar və son emal izah olunur.",
-      },
-      production: {
-        name: "İstehsal",
-        description: "Fabrikimizin içindən: bölmələr, proseslər və keyfiyyətə nəzarət.",
-      },
-      sourcing: {
-        name: "Tədarük",
-        description: "İstehsalçı seçimi və Türkiyədən denim tədarükü.",
-      },
-    },
   },
 };
 

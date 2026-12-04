@@ -27,7 +27,7 @@ export default async function ContactPage() {
       <Section>
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
-            <ContactForm t={t.form} productGroups={t.productGroups} />
+            <ContactForm t={t.form} productGroups={t.productGroups} locale={await getLocale()} />
           </div>
           <div className="lg:col-span-4 lg:col-start-9">
             <ContactInfo />

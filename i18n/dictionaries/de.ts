@@ -396,7 +396,8 @@ const de: Dictionary = {
     message: "Nachricht",
     messagePlaceholder: "Beschreiben Sie Modelle, Stoff, Waschung, Etiketten…",
     submit: "Anfrage senden",
-    sent: "Ihr E-Mail-Programm sollte sich mit der fertigen Nachricht öffnen. Falls nicht, schreiben Sie an",
+    sent: "Vielen Dank — Ihre Anfrage ist eingegangen. Wir melden uns in Kürze.",
+    error: "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie an",
     subject: "Angebotsanfrage",
   },
 
@@ -421,24 +422,6 @@ const de: Dictionary = {
     backToBlog: "Zurück zum Blog",
     postsIn: "Artikel in",
     emptyCategory: "In dieser Kategorie gibt es noch keine Artikel.",
-    categories: {
-      "private-label": {
-        name: "Private Label",
-        description: "So bauen Sie eine eigene Private-Label-Denimlinie auf.",
-      },
-      "fabrics-washes": {
-        name: "Stoffe & Waschungen",
-        description: "Denim-Stoffe, Stretch-Anteile, Waschungen und Finishes erklärt.",
-      },
-      production: {
-        name: "Produktion",
-        description: "Einblick in unser Werk: Abteilungen, Prozesse und Qualitätskontrolle.",
-      },
-      sourcing: {
-        name: "Sourcing",
-        description: "Den richtigen Hersteller wählen und Denim aus der Türkei beziehen.",
-      },
-    },
   },
 };
 

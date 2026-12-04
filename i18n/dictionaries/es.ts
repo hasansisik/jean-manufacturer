@@ -396,7 +396,8 @@ const es: Dictionary = {
     message: "Mensaje",
     messagePlaceholder: "Describa sus modelos, tejido, lavado, etiquetas…",
     submit: "Enviar solicitud",
-    sent: "Su aplicación de correo debería abrirse con el mensaje listo. Si no es así, escriba a",
+    sent: "Gracias — hemos recibido su solicitud. Le responderemos en breve.",
+    error: "Se ha producido un error. Inténtelo de nuevo o escríbanos a",
     subject: "Solicitud de presupuesto",
   },
 
@@ -421,24 +422,6 @@ const es: Dictionary = {
     backToBlog: "Volver al blog",
     postsIn: "Artículos en",
     emptyCategory: "Aún no hay artículos en esta categoría.",
-    categories: {
-      "private-label": {
-        name: "Marca blanca",
-        description: "Cómo crear y lanzar una línea de denim de marca blanca.",
-      },
-      "fabrics-washes": {
-        name: "Tejidos y lavados",
-        description: "Tejidos de denim, niveles de elasticidad, lavados y acabados explicados.",
-      },
-      production: {
-        name: "Producción",
-        description: "Dentro de nuestra fábrica: unidades, procesos y control de calidad.",
-      },
-      sourcing: {
-        name: "Abastecimiento",
-        description: "Cómo elegir un fabricante y abastecerse de denim en Turquía.",
-      },
-    },
   },
 };
 

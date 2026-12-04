@@ -399,7 +399,8 @@ const en = {
     message: "Message",
     messagePlaceholder: "Describe your styles, fabric, wash, labels…",
     submit: "Send request",
-    sent: "Your email app should open with the message ready. If it doesn't, write to",
+    sent: "Thank you — your request has been received. We'll get back to you shortly.",
+    error: "Something went wrong. Please try again or email us at",
     subject: "Quote request",
   },
 
@@ -424,24 +425,6 @@ const en = {
     backToBlog: "Back to blog",
     postsIn: "Articles in",
     emptyCategory: "No articles in this category yet.",
-    categories: {
-      "private-label": {
-        name: "Private label",
-        description: "How to build and launch a private label denim line.",
-      },
-      "fabrics-washes": {
-        name: "Fabrics & washes",
-        description: "Denim fabrics, stretch levels, washes and finishes explained.",
-      },
-      production: {
-        name: "Production",
-        description: "Inside our factory: units, processes and quality control.",
-      },
-      sourcing: {
-        name: "Sourcing",
-        description: "Choosing a manufacturer and sourcing denim from Turkey.",
-      },
-    },
   },
 };
 

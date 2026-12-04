@@ -396,7 +396,8 @@ const zh: Dictionary = {
     message: "留言",
     messagePlaceholder: "请描述您的款式、面料、洗水、标签等…",
     submit: "发送询价",
-    sent: "您的邮件应用应已打开并填好内容。如未打开，请发送邮件至",
+    sent: "感谢您的询价，我们已收到您的需求，将尽快与您联系。",
+    error: "提交失败，请重试或发送邮件至",
     subject: "询价请求",
   },
 
@@ -421,24 +422,6 @@ const zh: Dictionary = {
     backToBlog: "返回博客",
     postsIn: "分类文章：",
     emptyCategory: "该分类暂无文章。",
-    categories: {
-      "private-label": {
-        name: "贴牌代工",
-        description: "如何打造并推出贴牌牛仔系列。",
-      },
-      "fabrics-washes": {
-        name: "面料与洗水",
-        description: "详解牛仔面料、弹力等级、洗水与后整理。",
-      },
-      production: {
-        name: "生产",
-        description: "走进我们的工厂：生产部门、工艺流程与质量控制。",
-      },
-      sourcing: {
-        name: "采购",
-        description: "如何选择代工厂及从土耳其采购牛仔产品。",
-      },
-    },
   },
 };
 

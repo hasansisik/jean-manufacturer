@@ -1,19 +1,14 @@
-import type { BlogCategory } from "@/content/blog/meta";
-import { blogCategories } from "@/lib/blog";
+import { getCategories } from "@/lib/blog";
 import { getDictionary } from "@/i18n/server";
 import Container from "@/components/ui/Container";
 import LocalLink from "@/components/ui/LocalLink";
 
-/** Horizontal category filter shown under the blog hero. */
-export default async function CategoryNav({ active }: { active?: BlogCategory }) {
-  const t = await getDictionary();
+/** Horizontal category filter shown under the blog hero. Categories come from the database. */
+export default async function CategoryNav({ active }: { active?: string }) {
+  const [t, categories] = await Promise.all([getDictionary(), getCategories()]);
   const items = [
     { href: "/blog", label: t.blog.allPosts, current: !active },
-    ...blogCategories.map((c) => ({
-      href: `/blog/category/${c}`,
-      label: t.blog.categories[c].name,
-      current: active === c,
-    })),
+    ...categories.map((c) => ({ href: `/blog/category/${c.slug}`, label: c.name, current: active === c.slug })),
   ];
 
   return (

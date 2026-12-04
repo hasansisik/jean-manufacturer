@@ -1,26 +1,113 @@
-import { posts, blogCategories, type BlogCategory, type PostMeta } from "@/content/blog/meta";
-import type { PostContent } from "@/content/blog/en";
-import { localeTags } from "@/i18n/config";
-import { getBlogContent, getLocale } from "@/i18n/server";
+import { cacheLife, cacheTag } from "next/cache";
+import { localeTags, type Locale } from "@/i18n/config";
+import { getLocale } from "@/i18n/server";
+import { apiFetch } from "@/lib/api";
 
-export type Post = PostMeta & PostContent;
+/*
+ * Blog posts and categories are stored in MongoDB and managed from /dashboard.
+ * Reads are cached and tagged; the dashboard calls updateTag(BLOG_TAG) after
+ * every change so the public site updates immediately. If the API is
+ * unreachable the site keeps rendering with empty lists instead of failing.
+ */
 
-export const isBlogCategory = (value: string): value is BlogCategory =>
-  (blogCategories as readonly string[]).includes(value);
+export const BLOG_TAG = "blogs";
 
-/** All posts for the current locale, newest first. */
-export async function getPosts(category?: BlogCategory): Promise<Post[]> {
-  const content = await getBlogContent();
-  return posts
-    .filter((p) => !category || p.category === category)
-    .map((p) => ({ ...p, ...content[p.slug] }));
+/** Post for one locale (the API falls back to English when a translation is missing). */
+export type Post = {
+  id: string;
+  slug: string;
+  category: string;
+  coverImage: string;
+  publishedAt: string;
+  readingMinutes: number;
+  locale: string;
+  title: string;
+  excerpt: string;
+  metaTitle: string;
+  metaDescription: string;
+  content?: string; // Markdown — only on the detail endpoint
+};
+
+export type Category = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+};
+
+async function fetchPosts(locale: Locale, category?: string): Promise<Post[]> {
+  "use cache";
+  cacheTag(BLOG_TAG);
+  cacheLife("hours");
+  try {
+    const q = new URLSearchParams({ locale, ...(category ? { category } : {}) });
+    return (await apiFetch<{ blogs: Post[] }>(`/blogs?${q}`)).blogs;
+  } catch (error) {
+    console.error("Blog listesi alınamadı:", (error as Error).message);
+    return [];
+  }
 }
 
-export async function getPost(slug: string): Promise<Post | undefined> {
-  const meta = posts.find((p) => p.slug === slug);
-  if (!meta) return undefined;
-  const content = await getBlogContent();
-  return { ...meta, ...content[slug] };
+async function fetchPost(locale: Locale, slug: string): Promise<Post | null> {
+  "use cache";
+  cacheTag(BLOG_TAG);
+  cacheLife("hours");
+  try {
+    return (await apiFetch<{ blog: Post }>(`/blogs/slug/${encodeURIComponent(slug)}?locale=${locale}`)).blog;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchCategories(locale: Locale): Promise<Category[]> {
+  "use cache";
+  cacheTag(BLOG_TAG);
+  cacheLife("hours");
+  try {
+    return (await apiFetch<{ categories: Category[] }>(`/categories?locale=${locale}`)).categories;
+  } catch (error) {
+    console.error("Kategoriler alınamadı:", (error as Error).message);
+    return [];
+  }
+}
+
+/** Slugs for generateStaticParams. */
+export async function fetchSlugs(): Promise<string[]> {
+  "use cache";
+  cacheTag(BLOG_TAG);
+  cacheLife("hours");
+  try {
+    return (await apiFetch<{ slugs: string[] }>("/blogs/slugs")).slugs;
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchCategorySlugs(): Promise<string[]> {
+  "use cache";
+  cacheTag(BLOG_TAG);
+  cacheLife("hours");
+  try {
+    return (await apiFetch<{ categories: Category[] }>("/categories")).categories.map((c) => c.slug);
+  } catch {
+    return [];
+  }
+}
+
+export async function getPosts(category?: string): Promise<Post[]> {
+  return fetchPosts(await getLocale(), category);
+}
+
+export async function getPost(slug: string): Promise<Post | null> {
+  return fetchPost(await getLocale(), slug);
+}
+
+export async function getCategories(): Promise<Category[]> {
+  return fetchCategories(await getLocale());
+}
+
+export async function getCategory(slug: string): Promise<Category | undefined> {
+  return (await getCategories()).find((c) => c.slug === slug);
 }
 
 export async function formatDate(iso: string) {
@@ -29,5 +116,3 @@ export async function formatDate(iso: string) {
     new Date(iso),
   );
 }
-
-export { blogCategories, posts as postMeta };

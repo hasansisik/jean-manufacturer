@@ -396,7 +396,8 @@ const nl: Dictionary = {
     message: "Bericht",
     messagePlaceholder: "Beschrijf uw modellen, stof, wassing, labels…",
     submit: "Aanvraag versturen",
-    sent: "Uw e-mailprogramma zou moeten openen met het bericht klaar. Lukt dat niet, schrijf dan naar",
+    sent: "Bedankt — uw aanvraag is ontvangen. We nemen snel contact met u op.",
+    error: "Er is iets misgegaan. Probeer het opnieuw of mail ons via",
     subject: "Offerteaanvraag",
   },
 
@@ -421,24 +422,6 @@ const nl: Dictionary = {
     backToBlog: "Terug naar blog",
     postsIn: "Artikelen in",
     emptyCategory: "Nog geen artikelen in deze categorie.",
-    categories: {
-      "private-label": {
-        name: "Private label",
-        description: "Hoe u een private label denimlijn opzet en lanceert.",
-      },
-      "fabrics-washes": {
-        name: "Stoffen & wassingen",
-        description: "Denimstoffen, stretchniveaus, wassingen en afwerkingen uitgelegd.",
-      },
-      production: {
-        name: "Productie",
-        description: "Een kijkje in onze fabriek: afdelingen, processen en kwaliteitscontrole.",
-      },
-      sourcing: {
-        name: "Sourcing",
-        description: "Een producent kiezen en denim inkopen uit Turkije.",
-      },
-    },
   },
 };
 

@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useActionState } from "react";
 import { contact } from "@/data/site";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { submitContact, type ContactState } from "@/app/[lang]/contact/actions";
 
 const inputClass =
   "h-12 w-full border border-line bg-white px-4 text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-ink";
@@ -10,40 +12,30 @@ const inputClass =
 type Props = {
   t: Dictionary["form"];
   productGroups: string[];
+  locale: Locale;
 };
 
-/**
- * Quote request form.
- * No backend yet: it composes an email to the sales inbox via mailto.
- * Swap `onSubmit` for a Server Action / API route when an email service is connected.
- */
-export default function ContactForm({ t, productGroups }: Props) {
-  const [sent, setSent] = useState(false);
+/** Quote request form — saved to the database through a Server Action. */
+export default function ContactForm({ t, productGroups, locale }: Props) {
+  const [state, action, pending] = useActionState<ContactState, FormData>(submitContact, { status: "idle" });
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const get = (k: string) => String(data.get(k) ?? "").trim();
-    const body = [
-      `${t.name}: ${get("name")}`,
-      `${t.company}: ${get("company")}`,
-      `${t.email}: ${get("email")}`,
-      `${t.phone}: ${get("phone")}`,
-      `${t.country}: ${get("country")}`,
-      `${t.product}: ${get("product")}`,
-      `${t.quantity}: ${get("quantity")}`,
-      "",
-      get("message"),
-    ].join("\n");
-    const subject = `${t.subject} — ${get("company") || get("name")}`;
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
-  };
+  if (state.status === "success") {
+    return (
+      <div role="status" className="border-t border-ink pt-8">
+        <h2 className="text-2xl font-medium tracking-tight">{t.title}</h2>
+        <p className="mt-4 text-lg leading-relaxed text-muted">{t.sent}</p>
+      </div>
+    );
+  }
 
   return (
-    <form onSubmit={onSubmit}>
+    <form action={action}>
       <h2 className="text-2xl font-medium tracking-tight">{t.title}</h2>
       <p className="mt-3 text-muted">{t.text}</p>
+
+      <input type="hidden" name="locale" value={locale} />
+      {/* Honeypot: hidden from people, filled by bots */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
         <Field label={t.name} name="name" required />
@@ -70,6 +62,7 @@ export default function ContactForm({ t, productGroups }: Props) {
             name="message"
             rows={6}
             required
+            maxLength={5000}
             className={`${inputClass} h-auto py-3`}
             placeholder={t.messagePlaceholder}
           />
@@ -78,18 +71,18 @@ export default function ContactForm({ t, productGroups }: Props) {
 
       <button
         type="submit"
-        className="mt-8 inline-flex h-12 w-full items-center justify-center bg-ink px-6 text-sm font-medium text-white transition-colors hover:bg-neutral-800 sm:w-auto"
+        disabled={pending}
+        className="mt-8 inline-flex h-12 w-full items-center justify-center bg-ink px-6 text-sm font-medium text-white transition-colors hover:bg-neutral-800 disabled:opacity-60 sm:w-auto"
       >
-        {t.submit}
+        {pending ? "…" : t.submit}
       </button>
 
-      {sent && (
-        <p className="mt-4 text-sm text-muted" role="status">
-          {t.sent}{" "}
-          <a href={`mailto:${contact.email}`} className="text-ink underline underline-offset-4">
+      {state.status === "error" && (
+        <p className="mt-4 text-sm text-red-700" role="alert">
+          {t.error}{" "}
+          <a href={`mailto:${contact.email}`} className="underline underline-offset-4">
             {contact.email}
           </a>
-          .
         </p>
       )}
     </form>
@@ -115,7 +108,14 @@ function Field({
         {label}
         {required && " *"}
       </span>
-      <input name={name} type={type} required={required} placeholder={placeholder} className={inputClass} />
+      <input
+        name={name}
+        type={type}
+        required={required}
+        placeholder={placeholder}
+        maxLength={type === "email" ? 200 : 160}
+        className={inputClass}
+      />
     </label>
   );
 }

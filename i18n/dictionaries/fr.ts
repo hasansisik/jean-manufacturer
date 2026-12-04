@@ -396,7 +396,8 @@ const fr: Dictionary = {
     message: "Message",
     messagePlaceholder: "Décrivez vos modèles, tissu, délavage, étiquettes…",
     submit: "Envoyer la demande",
-    sent: "Votre messagerie devrait s’ouvrir avec le message prêt. Sinon, écrivez à",
+    sent: "Merci — votre demande a bien été reçue. Nous vous répondrons rapidement.",
+    error: "Une erreur est survenue. Veuillez réessayer ou nous écrire à",
     subject: "Demande de devis",
   },
 
@@ -421,24 +422,6 @@ const fr: Dictionary = {
     backToBlog: "Retour au blog",
     postsIn: "Articles dans",
     emptyCategory: "Aucun article dans cette catégorie pour le moment.",
-    categories: {
-      "private-label": {
-        name: "Private label",
-        description: "Comment créer et lancer une ligne de denim en private label.",
-      },
-      "fabrics-washes": {
-        name: "Tissus et délavages",
-        description: "Tissus denim, niveaux de stretch, délavages et finitions expliqués.",
-      },
-      production: {
-        name: "Production",
-        description: "Au cœur de notre usine : unités, processus et contrôle qualité.",
-      },
-      sourcing: {
-        name: "Sourcing",
-        description: "Choisir un fabricant et s’approvisionner en denim en Turquie.",
-      },
-    },
   },
 };
 
