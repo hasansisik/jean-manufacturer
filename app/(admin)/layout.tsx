@@ -8,7 +8,7 @@ import StoreProvider from "@/components/StoreProvider";
 const geist = Geist({ variable: "--font-sans", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
-  title: { default: "Yönetim Paneli | EIC", template: "%s | EIC Panel" },
+  title: { default: "Yönetim Paneli | IEC", template: "%s | IEC Panel" },
   robots: { index: false, follow: false },
 };
 

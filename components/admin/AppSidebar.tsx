@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -35,11 +36,11 @@ export default function AppSidebar({ footer }: { footer: ReactNode }) {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link href="/dashboard">
-                <span className="flex size-8 items-center justify-center rounded-md bg-primary text-xs font-semibold text-primary-foreground">
-                  EIC
+                <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#00477f]">
+                  <Image src="/images/logo.jpg" alt="IEC" width={128} height={81} className="h-auto w-full object-contain" />
                 </span>
                 <span className="grid leading-tight">
-                  <span className="font-semibold">EIC Denim</span>
+                  <span className="font-semibold">IEC Denim</span>
                   <span className="text-xs text-muted-foreground">Yönetim paneli</span>
                 </span>
               </Link>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect } from "react";
 import { Sparkles } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
@@ -7,11 +8,11 @@ import { aiSummaryActions, recordSummary, selectSummaryCount } from "@/lib/store
 
 /** AI assistants that accept a prompt in the URL. */
 const PLATFORMS = [
-  { name: "ChatGPT", url: (q: string) => `https://chatgpt.com/?q=${q}` },
-  { name: "Claude", url: (q: string) => `https://claude.ai/new?q=${q}` },
-  { name: "Gemini", url: (q: string) => `https://gemini.google.com/app?q=${q}` },
-  { name: "Perplexity", url: (q: string) => `https://www.perplexity.ai/search?q=${q}` },
-  { name: "Grok", url: (q: string) => `https://x.com/i/grok?text=${q}` },
+  { name: "ChatGPT", icon: "/brand/chatgpt.png", url: (q: string) => `https://chatgpt.com/?q=${q}` },
+  { name: "Claude", icon: "/brand/claude.png", url: (q: string) => `https://claude.ai/new?q=${q}` },
+  { name: "Gemini", icon: "/brand/gemini.png", url: (q: string) => `https://gemini.google.com/app?q=${q}` },
+  { name: "Perplexity", icon: "/brand/perplexity.png", url: (q: string) => `https://www.perplexity.ai/search?q=${q}` },
+  { name: "Grok", icon: "/brand/grok.png", url: (q: string) => `https://x.com/i/grok?text=${q}` },
 ] as const;
 
 type Props = {
@@ -66,9 +67,10 @@ export default function AiSummary({ slug, url, excerpt, initialCount, t }: Props
               key={p.name}
               type="button"
               onClick={() => open(p)}
-              className="h-10 border border-ink/15 bg-white px-4 text-sm transition-colors hover:border-ink"
+              className="inline-flex h-10 items-center gap-2 border border-ink/15 bg-white px-4 text-sm transition-colors hover:border-ink"
             >
-              {p.name}
+              <Image src={p.icon} alt="" width={16} height={16} aria-hidden className="size-4 shrink-0 object-contain" />
+              <span>{p.name}</span>
             </button>
           ))}
         </div>

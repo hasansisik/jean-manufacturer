@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Suspense } from "react";
 import LoginForm from "@/components/admin/LoginForm";
 
@@ -8,7 +9,9 @@ export default function AdminLoginPage({ searchParams }: PageProps<"/admin-login
   return (
     <main className="flex min-h-svh items-center justify-center bg-muted/40 p-6">
       <div className="w-full max-w-sm">
-        <p className="mb-8 text-center text-2xl font-semibold tracking-[0.2em]">EIC</p>
+        <div className="mb-8 flex justify-center">
+          <Image src="/images/logo.jpg" alt="IEC" width={128} height={81} priority className="h-12 w-auto rounded-md" />
+        </div>
         {/* The form renders immediately; only the notice depends on the URL. */}
         <LoginForm
           notice={

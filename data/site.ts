@@ -7,7 +7,7 @@
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
 export const company = {
-  name: "EIC",
+  name: "IEC",
   legalName: "IEC – Istanbul Export Center Ltd.",
 } as const;
 
