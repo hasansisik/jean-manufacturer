@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import "./admin.css";
 import { Toaster } from "@/components/admin/ui/sonner";
 import { TooltipProvider } from "@/components/admin/ui/tooltip";
+import StoreProvider from "@/components/StoreProvider";
 
 const geist = Geist({ variable: "--font-sans", subsets: ["latin", "latin-ext"] });
 
@@ -16,7 +17,9 @@ export default function AdminRootLayout({ children }: { children: React.ReactNod
   return (
     <html lang="tr" className={`${geist.variable} h-full antialiased`}>
       <body className="min-h-full">
-        <TooltipProvider>{children}</TooltipProvider>
+        <StoreProvider>
+          <TooltipProvider>{children}</TooltipProvider>
+        </StoreProvider>
         <Toaster position="top-right" richColors />
       </body>
     </html>

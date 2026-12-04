@@ -4,12 +4,14 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Loader2, Save } from "lucide-react";
-import { saveBlog, type BlogInput } from "@/app/(admin)/actions";
+import { saveBlog } from "@/app/(admin)/actions";
 import { locales, localeNames, type Locale } from "@/i18n/config";
 import type { AdminBlog, AdminCategoryRow, Translation } from "@/lib/admin-types";
 import ImageUpload from "@/components/admin/ImageUpload";
 import MarkdownPreview from "@/components/admin/MarkdownPreview";
-import { formatDate, slugify } from "@/components/admin/format";
+import { formatDate } from "@/components/admin/format";
+import { useAppDispatch, useAppSelector, useAppStore } from "@/lib/store/hooks";
+import { blogEditorActions as editor, selectBlogEditor } from "@/lib/store/slices/blogEditorSlice";
 import { Badge } from "@/components/admin/ui/badge";
 import { Button } from "@/components/admin/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/admin/ui/card";
@@ -22,23 +24,18 @@ import { Textarea } from "@/components/admin/ui/textarea";
 
 type Props = { blog?: AdminBlog; categories: AdminCategoryRow[] };
 
-const emptyTranslations = () => Object.fromEntries(locales.map((l) => [l, {}])) as Record<Locale, Translation>;
-
 export default function BlogEditor({ blog, categories }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
-  const [slug, setSlug] = useState(blog?.slug ?? "");
-  const [slugTouched, setSlugTouched] = useState(Boolean(blog));
-  const [category, setCategory] = useState(blog?.category ?? categories[0]?.slug ?? "");
-  const [cover, setCover] = useState<BlogInput["coverImage"] | null>(blog?.coverImage ?? null);
-  const [isPublished, setIsPublished] = useState(blog?.isPublished ?? false);
-  const [translations, setTranslations] = useState<Record<Locale, Translation>>(() => ({
-    ...emptyTranslations(),
-    ...(blog?.translations as Record<Locale, Translation> | undefined),
-  }));
-  const [preview, setPreview] = useState(false);
-  const [dirty, setDirty] = useState(false);
+  const store = useAppStore();
+  const dispatch = useAppDispatch();
+
+  // Load the post into the Redux draft before the first render reads it.
+  // The page remounts this component (key) whenever the saved post changes.
+  useState(() => store.dispatch(editor.loaded({ blog, defaultCategory: categories[0]?.slug })));
+
+  const { slug, category, cover, isPublished, translations, preview, dirty } = useAppSelector(selectBlogEditor);
 
   // Warn before leaving with unsaved changes
   useEffect(() => {
@@ -48,11 +45,8 @@ export default function BlogEditor({ blog, categories }: Props) {
     return () => window.removeEventListener("beforeunload", handler);
   }, [dirty]);
 
-  const update = (locale: Locale, field: keyof Translation, value: string) => {
-    setDirty(true);
-    setTranslations((prev) => ({ ...prev, [locale]: { ...prev[locale], [field]: value } }));
-    if (locale === "en" && field === "title" && !slugTouched) setSlug(slugify(value));
-  };
+  const update = (locale: Locale, field: keyof Translation, value: string) =>
+    dispatch(editor.translationChanged({ locale, field, value }));
 
   const filled = useMemo(
     () => Object.fromEntries(locales.map((l) => [l, Boolean(translations[l]?.title?.trim())])) as Record<Locale, boolean>,
@@ -75,7 +69,7 @@ export default function BlogEditor({ blog, categories }: Props) {
         toast.error(res.error);
         return;
       }
-      setDirty(false);
+      if (res.data) dispatch(editor.saved(res.data));
       toast.success(res.message ?? "Kaydedildi.");
       if (!blog && res.data) router.replace(`/dashboard/blogs/${res.data.id}`);
     });
@@ -139,7 +133,7 @@ export default function BlogEditor({ blog, categories }: Props) {
                           <button
                             key={label}
                             type="button"
-                            onClick={() => setPreview(i === 1)}
+                            onClick={() => dispatch(editor.previewToggled(i === 1))}
                             className={`rounded px-2.5 py-1 ${preview === (i === 1) ? "bg-background font-medium shadow-sm" : "text-muted-foreground"}`}
                           >
                             {label}
@@ -212,10 +206,7 @@ export default function BlogEditor({ blog, categories }: Props) {
               <Switch
                 id="published"
                 checked={isPublished}
-                onCheckedChange={(v) => {
-                  setIsPublished(v);
-                  setDirty(true);
-                }}
+                onCheckedChange={(v) => dispatch(editor.publishedChanged(v))}
               />
             </div>
             <Button onClick={save} disabled={pending}>
@@ -232,10 +223,7 @@ export default function BlogEditor({ blog, categories }: Props) {
           <CardContent>
             <ImageUpload
               value={cover}
-              onChange={(v) => {
-                setCover(v);
-                setDirty(true);
-              }}
+              onChange={(v) => dispatch(editor.coverChanged(v))}
             />
           </CardContent>
         </Card>
@@ -250,11 +238,7 @@ export default function BlogEditor({ blog, categories }: Props) {
               <Input
                 id="slug"
                 value={slug}
-                onChange={(e) => {
-                  setSlug(slugify(e.target.value));
-                  setSlugTouched(true);
-                  setDirty(true);
-                }}
+                onChange={(e) => dispatch(editor.slugChanged(e.target.value))}
               />
               <p className="truncate text-xs text-muted-foreground">/blog/{slug || "…"}</p>
             </div>
@@ -265,10 +249,7 @@ export default function BlogEditor({ blog, categories }: Props) {
               ) : (
                 <Select
                   value={category}
-                  onValueChange={(v) => {
-                    setCategory(v);
-                    setDirty(true);
-                  }}
+                  onValueChange={(v) => dispatch(editor.categoryChanged(v))}
                 >
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Kategori seçin" />

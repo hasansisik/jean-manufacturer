@@ -10,6 +10,8 @@ import Container from "@/components/ui/Container";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/layout/Logo";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
+import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
+import { selectMobileMenuOpen, setMobileMenuOpen, toggleMobileMenu } from "@/lib/store/slices/uiSlice";
 
 type Props = {
   locale: Locale;
@@ -20,7 +22,8 @@ type Props = {
 export default function Header({ locale, nav, quoteLabel }: Props) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const open = useAppSelector(selectMobileMenuOpen);
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -30,11 +33,9 @@ export default function Header({ locale, nav, quoteLabel }: Props) {
   }, []);
 
   // Close the mobile menu whenever the route changes.
-  const [lastPath, setLastPath] = useState(pathname);
-  if (pathname !== lastPath) {
-    setLastPath(pathname);
-    setOpen(false);
-  }
+  useEffect(() => {
+    dispatch(setMobileMenuOpen(false));
+  }, [pathname, dispatch]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -88,7 +89,7 @@ export default function Header({ locale, nav, quoteLabel }: Props) {
 
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => dispatch(toggleMobileMenu())}
           className="-mr-2 flex h-11 w-11 items-center justify-center xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"

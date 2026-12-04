@@ -4,10 +4,11 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Loader2, Save } from "lucide-react";
-import { saveCategory, type CategoryInput } from "@/app/(admin)/actions";
+import { saveCategory } from "@/app/(admin)/actions";
 import { locales, localeNames, type Locale } from "@/i18n/config";
 import type { AdminCategory } from "@/lib/admin-types";
-import { slugify } from "@/components/admin/format";
+import { useAppDispatch, useAppSelector, useAppStore } from "@/lib/store/hooks";
+import { categoryEditorActions as editor, selectCategoryEditor } from "@/lib/store/slices/categoryEditorSlice";
 import { Badge } from "@/components/admin/ui/badge";
 import { Button } from "@/components/admin/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/admin/ui/card";
@@ -15,23 +16,19 @@ import { Input } from "@/components/admin/ui/input";
 import { Label } from "@/components/admin/ui/label";
 import { Textarea } from "@/components/admin/ui/textarea";
 
-type T = CategoryInput["translations"];
-
 export default function CategoryEditor({ category }: { category?: AdminCategory }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  const [slug, setSlug] = useState(category?.slug ?? "");
-  const [slugTouched, setSlugTouched] = useState(Boolean(category));
-  const [order, setOrder] = useState(category?.order ?? 0);
-  const [translations, setTranslations] = useState<T>(() => ({
-    ...Object.fromEntries(locales.map((l) => [l, {}])),
-    ...(category?.translations as T | undefined),
-  }));
+  const store = useAppStore();
+  const dispatch = useAppDispatch();
 
-  const update = (locale: Locale, field: "name" | "description", value: string) => {
-    setTranslations((prev) => ({ ...prev, [locale]: { ...prev[locale], [field]: value } }));
-    if (locale === "en" && field === "name" && !slugTouched) setSlug(slugify(value));
-  };
+  // Load the category into the Redux draft before the first render reads it.
+  useState(() => store.dispatch(editor.loaded(category)));
+
+  const { slug, order, translations } = useAppSelector(selectCategoryEditor);
+
+  const update = (locale: Locale, field: "name" | "description", value: string) =>
+    dispatch(editor.translationChanged({ locale, field, value }));
 
   const save = () => {
     if (!translations.en?.name?.trim()) return void toast.error("İngilizce (EN) kategori adı zorunludur.");
@@ -39,6 +36,7 @@ export default function CategoryEditor({ category }: { category?: AdminCategory 
     startTransition(async () => {
       const res = await saveCategory(category?._id ?? null, { slug, order, translations });
       if (!res.ok) return void toast.error(res.error);
+      dispatch(editor.saved());
       toast.success(res.message ?? "Kaydedildi.");
       router.push("/dashboard/categories");
     });
@@ -95,10 +93,7 @@ export default function CategoryEditor({ category }: { category?: AdminCategory 
               <Input
                 id="slug"
                 value={slug}
-                onChange={(e) => {
-                  setSlug(slugify(e.target.value));
-                  setSlugTouched(true);
-                }}
+                onChange={(e) => dispatch(editor.slugChanged(e.target.value))}
               />
               <p className="text-xs text-muted-foreground">
                 /blog/category/{slug || "…"}
@@ -107,7 +102,7 @@ export default function CategoryEditor({ category }: { category?: AdminCategory 
             </div>
             <div className="grid gap-2">
               <Label htmlFor="order">Sıra</Label>
-              <Input id="order" type="number" value={order} onChange={(e) => setOrder(Number(e.target.value) || 0)} />
+              <Input id="order" type="number" value={order} onChange={(e) => dispatch(editor.orderChanged(Number(e.target.value) || 0))} />
               <p className="text-xs text-muted-foreground">Küçük sayı menüde önce gösterilir.</p>
             </div>
             <Button onClick={save} disabled={pending}>
