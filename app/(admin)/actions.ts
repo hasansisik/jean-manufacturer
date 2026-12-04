@@ -1,13 +1,34 @@
 "use server";
 
+/**
+ * Server Actions = the dashboard's API layer. Redux thunks (lib/store) call
+ * these; they run on the server, attach the admin token from the httpOnly
+ * cookie and return plain serializable results that reducers store.
+ */
+
 import { cookies } from "next/headers";
-import { redirect, unstable_rethrow } from "next/navigation";
+import { unstable_rethrow } from "next/navigation";
 import { updateTag } from "next/cache";
 import { ApiError, apiFetch } from "@/lib/api";
-import { ADMIN_COOKIE, ADMIN_COOKIE_MAX_AGE, adminFetch, type MessageStatus, type Translation } from "@/lib/admin";
+import {
+  ADMIN_COOKIE,
+  ADMIN_COOKIE_MAX_AGE,
+  adminFetch,
+  type AdminBlog,
+  type AdminBlogRow,
+  type AdminCategory,
+  type AdminCategoryRow,
+  type ContactMessage,
+  type DashboardStats,
+  type MessageList,
+  type MessageStatus,
+  type Translation,
+} from "@/lib/admin";
 import { BLOG_TAG } from "@/lib/blog";
 
-export type ActionResult<T = undefined> = { ok: true; data?: T; message?: string } | { ok: false; error: string };
+export type ActionResult<T = undefined> = { ok: true; data: T; message?: string } | { ok: false; error: string };
+
+const ok = <T,>(data: T, message?: string): ActionResult<T> => ({ ok: true, data, message });
 
 /** Turns API errors into a result; lets Next.js redirects (e.g. expired session) through. */
 const fail = (error: unknown): { ok: false; error: string } => {
@@ -15,19 +36,24 @@ const fail = (error: unknown): { ok: false; error: string } => {
   return { ok: false, error: error instanceof Error ? error.message : "Beklenmeyen bir hata oluştu." };
 };
 
+const run = async <T,>(fn: () => Promise<ActionResult<T>>): Promise<ActionResult<T>> => {
+  try {
+    return await fn();
+  } catch (error) {
+    return fail(error);
+  }
+};
+
 /* ------------------------------ Auth ------------------------------ */
 
-export type LoginState = { error?: string; email?: string };
+export type AdminProfile = { name: string; email: string };
 
-export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
-  const email = String(formData.get("email") ?? "").trim();
-  const password = String(formData.get("password") ?? "");
-  if (!email || !password) return { error: "E-posta ve şifre zorunludur.", email };
-
+export async function login(email: string, password: string): Promise<ActionResult<AdminProfile>> {
+  if (!email.trim() || !password) return { ok: false, error: "E-posta ve şifre zorunludur." };
   try {
-    const { token } = await apiFetch<{ token: string }>("/auth/login", {
+    const { token, admin } = await apiFetch<{ token: string; admin: AdminProfile }>("/auth/login", {
       method: "POST",
-      body: { email, password },
+      body: { email: email.trim(), password },
     });
     (await cookies()).set(ADMIN_COOKIE, token, {
       httpOnly: true,
@@ -36,17 +62,24 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
       path: "/",
       maxAge: ADMIN_COOKIE_MAX_AGE,
     });
+    return ok({ name: admin.name, email: admin.email });
   } catch (error) {
-    if (error instanceof ApiError && error.status < 500) return { error: error.message, email };
-    return { error: "Sunucuya ulaşılamadı. API'nin çalıştığından emin olun.", email };
+    if (error instanceof ApiError && error.status < 500) return { ok: false, error: error.message };
+    return { ok: false, error: "Sunucuya ulaşılamadı. API'nin çalıştığından emin olun." };
   }
-  redirect("/dashboard");
 }
 
-export async function logout() {
+export async function logout(): Promise<ActionResult<null>> {
   (await cookies()).delete(ADMIN_COOKIE);
-  redirect("/admin-login");
+  return ok(null);
 }
+
+export const getMe = async () =>
+  run(async () => ok((await adminFetch<{ admin: AdminProfile }>("/auth/me")).admin));
+
+/* ------------------------------ Stats ------------------------------ */
+
+export const getStats = async () => run(async () => ok(await adminFetch<DashboardStats>("/admin/stats")));
 
 /* ------------------------------ Blog ------------------------------ */
 
@@ -58,57 +91,59 @@ export type BlogInput = {
   translations: Record<string, Translation>;
 };
 
-export async function saveBlog(id: string | null, input: BlogInput): Promise<ActionResult<{ id: string }>> {
-  try {
-    const res = await adminFetch<{ blog: { _id: string }; message: string }>(
-      id ? `/blogs/admin/${id}` : "/blogs/admin",
-      { method: id ? "PUT" : "POST", body: input },
-    );
-    updateTag(BLOG_TAG);
-    return { ok: true, data: { id: res.blog._id }, message: res.message };
-  } catch (error) {
-    return fail(error);
-  }
+export async function getBlogs(filters: { status?: string; search?: string }) {
+  const q = new URLSearchParams(
+    Object.entries(filters).filter((e): e is [string, string] => Boolean(e[1])),
+  );
+  return run(async () => ok((await adminFetch<{ blogs: AdminBlogRow[] }>(`/blogs/admin?${q}`)).blogs));
 }
 
-export async function setBlogPublished(id: string, isPublished: boolean): Promise<ActionResult> {
-  try {
-    const res = await adminFetch<{ message: string }>(`/blogs/admin/${id}/publish`, {
+export const getBlog = async (id: string) =>
+  run(async () => ok((await adminFetch<{ blog: AdminBlog }>(`/blogs/admin/${id}`)).blog));
+
+export async function saveBlog(id: string | null, input: BlogInput) {
+  return run(async () => {
+    const res = await adminFetch<{ blog: AdminBlog; message: string }>(id ? `/blogs/admin/${id}` : "/blogs/admin", {
+      method: id ? "PUT" : "POST",
+      body: input,
+    });
+    updateTag(BLOG_TAG);
+    return ok(res.blog, res.message);
+  });
+}
+
+export async function setBlogPublished(id: string, isPublished: boolean) {
+  return run(async () => {
+    const res = await adminFetch<{ blog: AdminBlog; message: string }>(`/blogs/admin/${id}/publish`, {
       method: "PATCH",
       body: { isPublished },
     });
     updateTag(BLOG_TAG);
-    return { ok: true, message: res.message };
-  } catch (error) {
-    return fail(error);
-  }
+    return ok({ id, isPublished: res.blog.isPublished, publishedAt: res.blog.publishedAt }, res.message);
+  });
 }
 
-export async function deleteBlog(id: string): Promise<ActionResult> {
-  try {
+export async function deleteBlog(id: string) {
+  return run(async () => {
     const res = await adminFetch<{ message: string }>(`/blogs/admin/${id}`, { method: "DELETE" });
     updateTag(BLOG_TAG);
-    return { ok: true, message: res.message };
-  } catch (error) {
-    return fail(error);
-  }
+    return ok(id, res.message);
+  });
 }
 
 /** Uploads an image to Cloudinary through the API. */
-export async function uploadImage(formData: FormData): Promise<ActionResult<{ url: string; publicId: string }>> {
+export async function uploadImage(formData: FormData) {
   const file = formData.get("image");
-  if (!(file instanceof File) || file.size === 0) return { ok: false, error: "Görsel seçilmedi." };
-  try {
+  if (!(file instanceof File) || file.size === 0) return { ok: false, error: "Görsel seçilmedi." } as const;
+  return run(async () => {
     const body = new FormData();
     body.append("image", file, file.name);
     const res = await adminFetch<{ image: { url: string; publicId: string } }>("/uploads/image", {
       method: "POST",
       body,
     });
-    return { ok: true, data: res.image };
-  } catch (error) {
-    return fail(error);
-  }
+    return ok(res.image);
+  });
 }
 
 /* ---------------------------- Categories --------------------------- */
@@ -119,45 +154,59 @@ export type CategoryInput = {
   translations: Record<string, { name?: string; description?: string }>;
 };
 
-export async function saveCategory(id: string | null, input: CategoryInput): Promise<ActionResult<{ id: string }>> {
-  try {
-    const res = await adminFetch<{ category: { _id: string }; message: string }>(
+export const getCategories = async () =>
+  run(async () => ok((await adminFetch<{ categories: AdminCategoryRow[] }>("/categories/admin")).categories));
+
+export const getCategory = async (id: string) =>
+  run(async () => ok((await adminFetch<{ category: AdminCategory }>(`/categories/admin/${id}`)).category));
+
+export async function saveCategory(id: string | null, input: CategoryInput) {
+  return run(async () => {
+    const res = await adminFetch<{ category: AdminCategory; message: string }>(
       id ? `/categories/admin/${id}` : "/categories/admin",
       { method: id ? "PUT" : "POST", body: input },
     );
     updateTag(BLOG_TAG);
-    return { ok: true, data: { id: res.category._id }, message: res.message };
-  } catch (error) {
-    return fail(error);
-  }
+    return ok(res.category, res.message);
+  });
 }
 
-export async function deleteCategory(id: string): Promise<ActionResult> {
-  try {
+export async function deleteCategory(id: string) {
+  return run(async () => {
     const res = await adminFetch<{ message: string }>(`/categories/admin/${id}`, { method: "DELETE" });
     updateTag(BLOG_TAG);
-    return { ok: true, message: res.message };
-  } catch (error) {
-    return fail(error);
-  }
+    return ok(id, res.message);
+  });
 }
 
 /* ----------------------------- Messages ---------------------------- */
 
-export async function updateMessage(id: string, input: { status?: MessageStatus; note?: string }): Promise<ActionResult> {
-  try {
-    const res = await adminFetch<{ message: string }>(`/contact-messages/${id}`, { method: "PUT", body: input });
-    return { ok: true, message: res.message };
-  } catch (error) {
-    return fail(error);
-  }
+export async function getMessages(params: { status?: string; search?: string; page?: number }) {
+  const q = new URLSearchParams({ limit: "20", page: String(params.page ?? 1) });
+  if (params.status) q.set("status", params.status);
+  if (params.search) q.set("search", params.search);
+  return run(async () => {
+    const { messages, total, currentPage, totalPages } = await adminFetch<MessageList>(`/contact-messages?${q}`);
+    return ok({ messages, total, currentPage: Number(currentPage), totalPages });
+  });
 }
 
-export async function deleteMessage(id: string): Promise<ActionResult> {
-  try {
-    await adminFetch(`/contact-messages/${id}`, { method: "DELETE" });
-  } catch (error) {
-    return fail(error);
-  }
-  redirect("/dashboard/messages");
+export const getMessage = async (id: string) =>
+  run(async () => ok((await adminFetch<{ message: ContactMessage }>(`/contact-messages/${id}`)).message));
+
+export async function updateMessage(id: string, input: { status?: MessageStatus; note?: string }) {
+  return run(async () => {
+    const res = await adminFetch<{ data: ContactMessage; message: string }>(`/contact-messages/${id}`, {
+      method: "PUT",
+      body: input,
+    });
+    return ok(res.data, res.message);
+  });
+}
+
+export async function deleteMessage(id: string) {
+  return run(async () => {
+    const res = await adminFetch<{ message: string }>(`/contact-messages/${id}`, { method: "DELETE" });
+    return ok(id, res.message);
+  });
 }

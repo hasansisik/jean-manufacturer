@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getDictionary, getLocale } from "@/i18n/server";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
+import PageSchema from "@/components/seo/PageSchema";
 import PageHero from "@/components/sections/PageHero";
 import CollectionsGrid from "@/components/sections/CollectionsGrid";
 import Gallery from "@/components/sections/Gallery";
@@ -9,11 +10,13 @@ import Container from "@/components/ui/Container";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
-  return {
+  return pageMetadata({
+    locale,
+    path: "/collections",
     title: t.pages.collections.metaTitle,
     description: t.pages.collections.metaDescription,
-    alternates: alternates("/collections", locale),
-  };
+    image: "/images/gallery/12.jpeg",
+  });
 }
 
 export default async function CollectionsPage() {
@@ -22,6 +25,14 @@ export default async function CollectionsPage() {
 
   return (
     <>
+      <PageSchema
+        path="/collections"
+        title={t.pages.collections.metaTitle}
+        description={t.pages.collections.metaDescription}
+        type="CollectionPage"
+        image={"/images/gallery/12.jpeg"}
+        crumbs={[{ name: t.nav.collections, path: "/collections" }]}
+      />
       <PageHero title={p.title} text={p.text} image="/images/gallery/12.jpeg" />
 
       <div className="border-b border-line">

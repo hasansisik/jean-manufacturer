@@ -3,27 +3,28 @@
 import { isLocale } from "@/i18n/config";
 import { apiFetch } from "@/lib/api";
 
-export type ContactState = { status: "idle" | "success" | "error" };
+export type ContactInput = Partial<
+  Record<"name" | "email" | "phone" | "company" | "country" | "product" | "quantity" | "message" | "website" | "locale", string>
+>;
 
 const FIELDS = ["name", "email", "phone", "company", "country", "product", "quantity", "message", "website"] as const;
 
-/** Saves a quote request to the database via the API. */
-export async function submitContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
+/** Saves a quote request to the database via the API. Called by the contact Redux thunk. */
+export async function submitContact(input: ContactInput): Promise<{ ok: true; data: null } | { ok: false; error: string }> {
   const body: Record<string, string> = {};
   for (const key of FIELDS) {
-    const value = formData.get(key);
+    const value = input[key];
     if (typeof value === "string" && value.trim()) body[key] = value.trim().slice(0, 5000);
   }
-  const locale = String(formData.get("locale") ?? "");
-  if (isLocale(locale)) body.locale = locale;
+  if (input.locale && isLocale(input.locale)) body.locale = input.locale;
 
-  if (!body.name || !body.email || !body.message) return { status: "error" };
+  if (!body.name || !body.email || !body.message) return { ok: false, error: "missing-fields" };
 
   try {
     await apiFetch("/contact-messages/submit", { method: "POST", body });
-    return { status: "success" };
+    return { ok: true, data: null };
   } catch (error) {
     console.error("İletişim formu gönderilemedi:", (error as Error).message);
-    return { status: "error" };
+    return { ok: false, error: "api-error" };
   }
 }

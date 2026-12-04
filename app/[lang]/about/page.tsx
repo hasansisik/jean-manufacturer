@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { companyPhotos } from "@/data/site";
 import { getDictionary, getLocale } from "@/i18n/server";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
+import PageSchema from "@/components/seo/PageSchema";
 import PageHero from "@/components/sections/PageHero";
 import StatsBar from "@/components/sections/StatsBar";
 import MissionVision from "@/components/sections/MissionVision";
@@ -12,11 +13,13 @@ import Section from "@/components/ui/Section";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
-  return {
+  return pageMetadata({
+    locale,
+    path: "/about",
     title: t.pages.about.metaTitle,
     description: t.pages.about.metaDescription,
-    alternates: alternates("/about", locale),
-  };
+    image: "/images/company/2.jpg",
+  });
 }
 
 export default async function AboutPage() {
@@ -25,6 +28,14 @@ export default async function AboutPage() {
 
   return (
     <>
+      <PageSchema
+        path="/about"
+        title={t.pages.about.metaTitle}
+        description={t.pages.about.metaDescription}
+        type="AboutPage"
+        image={"/images/company/2.jpg"}
+        crumbs={[{ name: t.nav.about, path: "/about" }]}
+      />
       <PageHero title={p.title} text={t.company.motto} image="/images/company/2.jpg" />
       <StatsBar />
 

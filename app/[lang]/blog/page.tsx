@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { getPosts } from "@/lib/blog";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
+import PageSchema from "@/components/seo/PageSchema";
 import PageHero from "@/components/sections/PageHero";
 import CategoryNav from "@/components/blog/CategoryNav";
 import PostGrid from "@/components/blog/PostGrid";
@@ -10,11 +11,13 @@ import Section from "@/components/ui/Section";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
-  return {
+  return pageMetadata({
+    locale,
+    path: "/blog",
     title: t.blog.metaTitle,
     description: t.blog.metaDescription,
-    alternates: alternates("/blog", locale),
-  };
+    image: "/images/gallery/1.jpeg",
+  });
 }
 
 export default async function BlogPage() {
@@ -22,6 +25,15 @@ export default async function BlogPage() {
 
   return (
     <>
+      <PageSchema
+        path="/blog"
+        title={t.blog.metaTitle}
+        description={t.blog.metaDescription}
+        type="CollectionPage"
+        image={"/images/gallery/1.jpeg"}
+        crumbs={[{ name: t.nav.blog, path: "/blog" }]}
+        items={posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` }))}
+      />
       <PageHero title={t.blog.title} text={t.blog.text} image="/images/gallery/1.jpeg" />
       <CategoryNav />
       <Section>

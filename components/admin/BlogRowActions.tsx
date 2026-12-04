@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { Eye, EyeOff, ExternalLink, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
-import { deleteBlog, setBlogPublished } from "@/app/(admin)/actions";
+import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
+import { deleteBlog, selectBlogsState, setBlogPublished } from "@/lib/store/slices/blogsSlice";
 import ConfirmDelete from "@/components/admin/ConfirmDelete";
 import { Button } from "@/components/admin/ui/button";
 import {
@@ -26,24 +27,23 @@ export default function BlogRowActions({
   title: string;
   isPublished: boolean;
 }) {
-  const [pending, startTransition] = useTransition();
+  const dispatch = useAppDispatch();
+  const pending = useAppSelector((s) => selectBlogsState(s).pendingIds.includes(id));
   const [confirm, setConfirm] = useState(false);
 
-  const togglePublish = () =>
-    startTransition(async () => {
-      const res = await setBlogPublished(id, !isPublished);
-      if (res.ok) toast.success(res.message);
-      else toast.error(res.error);
-    });
+  const togglePublish = async () => {
+    const result = await dispatch(setBlogPublished({ id, isPublished: !isPublished }));
+    if (setBlogPublished.fulfilled.match(result)) toast.success(result.payload.message);
+    else if (result.payload) toast.error(result.payload);
+  };
 
-  const remove = () =>
-    startTransition(async () => {
-      const res = await deleteBlog(id);
-      if (res.ok) {
-        toast.success(res.message);
-        setConfirm(false);
-      } else toast.error(res.error);
-    });
+  const remove = async () => {
+    const result = await dispatch(deleteBlog(id));
+    if (deleteBlog.fulfilled.match(result)) {
+      toast.success(result.payload.message);
+      setConfirm(false);
+    } else if (result.payload) toast.error(result.payload);
+  };
 
   return (
     <>

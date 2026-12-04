@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getDictionary, getLocale } from "@/i18n/server";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
+import PageSchema from "@/components/seo/PageSchema";
 import PageHero from "@/components/sections/PageHero";
 import StatsBar from "@/components/sections/StatsBar";
 import ProductionUnits from "@/components/sections/ProductionUnits";
@@ -10,11 +11,13 @@ import CtaBanner from "@/components/sections/CtaBanner";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
-  return {
+  return pageMetadata({
+    locale,
+    path: "/production",
     title: t.pages.production.metaTitle,
     description: t.pages.production.metaDescription,
-    alternates: alternates("/production", locale),
-  };
+    image: "/images/company/3.jpg",
+  });
 }
 
 export default async function ProductionPage() {
@@ -22,6 +25,13 @@ export default async function ProductionPage() {
 
   return (
     <>
+      <PageSchema
+        path="/production"
+        title={t.pages.production.metaTitle}
+        description={t.pages.production.metaDescription}
+        image={"/images/company/3.jpg"}
+        crumbs={[{ name: t.nav.production, path: "/production" }]}
+      />
       <PageHero title={t.pages.production.title} text={t.pages.production.text} image="/images/company/3.jpg" />
       <StatsBar />
       <ProductionUnits />

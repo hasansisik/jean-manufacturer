@@ -1,7 +1,9 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import * as api from "@/app/(admin)/actions";
 import { locales, type Locale } from "@/i18n/config";
-import type { AdminCategory } from "@/lib/admin-types";
+import type { AdminCategory, RequestStatus } from "@/lib/admin-types";
 import { slugify } from "@/components/admin/format";
+import { callAction, createAppAsyncThunk } from "@/lib/store/thunk";
 
 type CategoryTranslation = { name?: string; description?: string };
 
@@ -13,6 +15,9 @@ export type CategoryEditorState = {
   order: number;
   translations: Record<Locale, CategoryTranslation>;
   dirty: boolean;
+  loadStatus: RequestStatus;
+  saveStatus: RequestStatus;
+  error: string | null;
 };
 
 const emptyTranslations = () =>
@@ -25,25 +30,51 @@ const initialState: CategoryEditorState = {
   order: 0,
   translations: emptyTranslations(),
   dirty: false,
+  loadStatus: "idle",
+  saveStatus: "idle",
+  error: null,
 };
+
+const fromCategory = (c: AdminCategory): Partial<CategoryEditorState> => ({
+  id: c._id,
+  slug: c.slug,
+  slugTouched: true,
+  order: c.order,
+  translations: { ...emptyTranslations(), ...(c.translations as Record<Locale, CategoryTranslation>) },
+  dirty: false,
+});
+
+export const loadCategory = createAppAsyncThunk(
+  "categoryEditor/load",
+  async (id: string, { rejectWithValue }) => callAction(api.getCategory(id), rejectWithValue),
+  {
+    condition: (id, { getState }) => {
+      const s = getState().categoryEditor;
+      return !(s.id === id && (s.loadStatus === "loading" || s.loadStatus === "succeeded"));
+    },
+  },
+);
+
+export const saveCategory = createAppAsyncThunk(
+  "categoryEditor/save",
+  async (_: void, { getState, rejectWithValue }) => {
+    const s = getState().categoryEditor;
+    if (!s.translations.en?.name?.trim()) return rejectWithValue("İngilizce (EN) kategori adı zorunludur.");
+    if (!s.slug) return rejectWithValue("Slug zorunludur.");
+    return callAction(
+      api.saveCategory(s.id, { slug: s.slug, order: s.order, translations: s.translations }),
+      rejectWithValue,
+    );
+  },
+  { condition: (_, { getState }) => getState().categoryEditor.saveStatus !== "loading" },
+);
 
 const categoryEditorSlice = createSlice({
   name: "categoryEditor",
   initialState,
   reducers: {
-    loaded(_state, action: PayloadAction<AdminCategory | undefined>) {
-      const category = action.payload;
-      return {
-        ...initialState,
-        id: category?._id ?? null,
-        slug: category?.slug ?? "",
-        slugTouched: Boolean(category),
-        order: category?.order ?? 0,
-        translations: {
-          ...emptyTranslations(),
-          ...(category?.translations as Record<Locale, CategoryTranslation> | undefined),
-        },
-      };
+    newDraft() {
+      return { ...initialState, translations: emptyTranslations(), loadStatus: "succeeded" as RequestStatus };
     },
     translationChanged(
       state,
@@ -63,9 +94,28 @@ const categoryEditorSlice = createSlice({
       state.order = action.payload;
       state.dirty = true;
     },
-    saved(state) {
-      state.dirty = false;
-    },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(loadCategory.pending, (state, action) => {
+        Object.assign(state, initialState, { id: action.meta.arg, loadStatus: "loading" });
+      })
+      .addCase(loadCategory.fulfilled, (state, action) => {
+        Object.assign(state, fromCategory(action.payload.data), { loadStatus: "succeeded", error: null });
+      })
+      .addCase(loadCategory.rejected, (state, action) => {
+        state.loadStatus = "failed";
+        state.error = action.payload ?? "Kategori bulunamadı.";
+      })
+      .addCase(saveCategory.pending, (state) => {
+        state.saveStatus = "loading";
+      })
+      .addCase(saveCategory.fulfilled, (state, action) => {
+        Object.assign(state, fromCategory(action.payload.data), { saveStatus: "succeeded" });
+      })
+      .addCase(saveCategory.rejected, (state) => {
+        state.saveStatus = "failed";
+      });
   },
   selectors: {
     selectCategoryEditor: (state) => state,

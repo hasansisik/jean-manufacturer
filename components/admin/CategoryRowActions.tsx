@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
-import { deleteCategory } from "@/app/(admin)/actions";
+import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
+import { deleteCategory, selectCategoriesState } from "@/lib/store/slices/categoriesSlice";
 import ConfirmDelete from "@/components/admin/ConfirmDelete";
 import { Button } from "@/components/admin/ui/button";
 import {
@@ -16,17 +17,17 @@ import {
 } from "@/components/admin/ui/dropdown-menu";
 
 export default function CategoryRowActions({ id, name, postCount }: { id: string; name: string; postCount: number }) {
-  const [pending, startTransition] = useTransition();
+  const dispatch = useAppDispatch();
+  const pending = useAppSelector((s) => selectCategoriesState(s).pendingIds.includes(id));
   const [confirm, setConfirm] = useState(false);
 
-  const remove = () =>
-    startTransition(async () => {
-      const res = await deleteCategory(id);
-      if (res.ok) {
-        toast.success(res.message);
-        setConfirm(false);
-      } else toast.error(res.error);
-    });
+  const remove = async () => {
+    const result = await dispatch(deleteCategory(id));
+    if (deleteCategory.fulfilled.match(result)) {
+      toast.success(result.payload.message);
+      setConfirm(false);
+    } else if (result.payload) toast.error(result.payload);
+  };
 
   return (
     <>

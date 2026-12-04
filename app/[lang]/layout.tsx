@@ -8,7 +8,8 @@ import StoreProvider from "@/components/StoreProvider";
 import { company } from "@/data/site";
 import { locales, localeTags } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/server";
-import { alternates } from "@/lib/seo";
+import { SITE_URL, alternates } from "@/lib/seo";
+import SiteSchema from "@/components/seo/SiteSchema";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +23,14 @@ export async function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
   return {
-    metadataBase: new URL("https://jean-manufacturer.com"),
+    metadataBase: new URL(SITE_URL),
+    applicationName: company.name,
+    category: "manufacturing",
+    creator: company.legalName,
+    publisher: company.legalName,
+    formatDetection: { telephone: false, email: false, address: false },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+    icons: { icon: "/icon.png", apple: "/apple-icon.png" },
     title: {
       default: `${t.meta.title} | ${company.name}`,
       template: `%s | ${company.name}`,
@@ -46,8 +54,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
 
   return (
-    <html lang={localeTags[locale]} className={`${geistSans.variable} h-full antialiased`}>
+    <html lang={localeTags[locale]} data-scroll-behavior="smooth" className={`${geistSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
+        <SiteSchema />
         <StoreProvider>
           <Header locale={locale} nav={t.nav} quoteLabel={t.common.getQuote} />
           <main className="flex-1">{children}</main>

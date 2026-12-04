@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { localeTags, type Locale } from "@/i18n/config";
 import { getLocale } from "@/i18n/server";
-import { apiFetch } from "@/lib/api";
+import { API_URL, ApiError, apiFetch } from "@/lib/api";
 
 /*
  * Blog posts and categories are stored in MongoDB and managed from /dashboard.
@@ -20,12 +20,14 @@ export type Post = {
   coverImage: string;
   publishedAt: string;
   readingMinutes: number;
+  summaryCount: number;
+  updatedAt?: string;
   locale: string;
   title: string;
   excerpt: string;
   metaTitle: string;
   metaDescription: string;
-  content?: string; // Markdown — only on the detail endpoint
+  content?: string; // HTML from the rich text editor — only on the detail endpoint
 };
 
 export type Category = {
@@ -35,75 +37,83 @@ export type Category = {
   description: string;
 };
 
-async function fetchPosts(locale: Locale, category?: string): Promise<Post[]> {
+/*
+ * Cached readers. They THROW when the API is unreachable: thrown errors are
+ * not stored by `use cache`, so the next request retries instead of serving a
+ * cached empty result for hours. Only real answers (incl. a 404 → null) are cached.
+ */
+
+async function cachedPosts(locale: Locale, category?: string): Promise<Post[]> {
   "use cache";
   cacheTag(BLOG_TAG);
   cacheLife("hours");
-  try {
-    const q = new URLSearchParams({ locale, ...(category ? { category } : {}) });
-    return (await apiFetch<{ blogs: Post[] }>(`/blogs?${q}`)).blogs;
-  } catch (error) {
-    console.error("Blog listesi alınamadı:", (error as Error).message);
-    return [];
-  }
+  const q = new URLSearchParams({ locale, ...(category ? { category } : {}) });
+  return (await apiFetch<{ blogs: Post[] }>(`/blogs?${q}`)).blogs;
 }
 
-async function fetchPost(locale: Locale, slug: string): Promise<Post | null> {
+async function cachedPost(locale: Locale, slug: string): Promise<Post | null> {
   "use cache";
   cacheTag(BLOG_TAG);
   cacheLife("hours");
   try {
     return (await apiFetch<{ blog: Post }>(`/blogs/slug/${encodeURIComponent(slug)}?locale=${locale}`)).blog;
-  } catch {
-    return null;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null; // genuinely missing → cache it
+    throw error;
   }
 }
 
-async function fetchCategories(locale: Locale): Promise<Category[]> {
+async function cachedCategories(locale: Locale): Promise<Category[]> {
   "use cache";
   cacheTag(BLOG_TAG);
   cacheLife("hours");
+  return (await apiFetch<{ categories: Category[] }>(`/categories?locale=${locale}`)).categories;
+}
+
+async function cachedSlugs(): Promise<string[]> {
+  "use cache";
+  cacheTag(BLOG_TAG);
+  cacheLife("hours");
+  return (await apiFetch<{ slugs: string[] }>("/blogs/slugs")).slugs;
+}
+
+async function cachedCategorySlugs(): Promise<string[]> {
+  "use cache";
+  cacheTag(BLOG_TAG);
+  cacheLife("hours");
+  return (await apiFetch<{ categories: Category[] }>("/categories")).categories.map((c) => c.slug);
+}
+
+/** Keeps the site rendering when the API is down, with a hint on how to fix it. */
+async function orFallback<T>(read: () => Promise<T>, fallback: T, what: string): Promise<T> {
   try {
-    return (await apiFetch<{ categories: Category[] }>(`/categories?locale=${locale}`)).categories;
+    return await read();
   } catch (error) {
-    console.error("Kategoriler alınamadı:", (error as Error).message);
-    return [];
+    console.warn(
+      `[blog] ${what} alınamadı (${(error as Error).message}). API çalışıyor mu? ` +
+        `API_URL=${API_URL} — jean-manufacturer-server klasöründe "npm run dev" çalıştırın.`,
+    );
+    return fallback;
   }
 }
 
 /** Slugs for generateStaticParams. */
-export async function fetchSlugs(): Promise<string[]> {
-  "use cache";
-  cacheTag(BLOG_TAG);
-  cacheLife("hours");
-  try {
-    return (await apiFetch<{ slugs: string[] }>("/blogs/slugs")).slugs;
-  } catch {
-    return [];
-  }
-}
-
-export async function fetchCategorySlugs(): Promise<string[]> {
-  "use cache";
-  cacheTag(BLOG_TAG);
-  cacheLife("hours");
-  try {
-    return (await apiFetch<{ categories: Category[] }>("/categories")).categories.map((c) => c.slug);
-  } catch {
-    return [];
-  }
-}
+export const fetchSlugs = () => orFallback(cachedSlugs, [], "Blog slug'ları");
+export const fetchCategorySlugs = () => orFallback(cachedCategorySlugs, [], "Kategori slug'ları");
 
 export async function getPosts(category?: string): Promise<Post[]> {
-  return fetchPosts(await getLocale(), category);
+  const locale = await getLocale();
+  return orFallback(() => cachedPosts(locale, category), [], "Blog listesi");
 }
 
 export async function getPost(slug: string): Promise<Post | null> {
-  return fetchPost(await getLocale(), slug);
+  const locale = await getLocale();
+  return orFallback(() => cachedPost(locale, slug), null, "Blog yazısı");
 }
 
 export async function getCategories(): Promise<Category[]> {
-  return fetchCategories(await getLocale());
+  const locale = await getLocale();
+  return orFallback(() => cachedCategories(locale), [], "Kategoriler");
 }
 
 export async function getCategory(slug: string): Promise<Category | undefined> {
@@ -116,3 +126,7 @@ export async function formatDate(iso: string) {
     new Date(iso),
   );
 }
+
+/** Locale-explicit readers for metadata routes (sitemap, llms.txt) that run outside [lang]. */
+export const fetchPostsIn = (locale: Locale) => orFallback(() => cachedPosts(locale), [], "Blog listesi");
+export const fetchCategoriesIn = (locale: Locale) => orFallback(() => cachedCategories(locale), [], "Kategoriler");

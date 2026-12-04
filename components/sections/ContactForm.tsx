@@ -1,10 +1,11 @@
 "use client";
 
-import { useActionState } from "react";
+import type { FormEvent } from "react";
 import { contact } from "@/data/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { submitContact, type ContactState } from "@/app/[lang]/contact/actions";
+import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
+import { selectContactStatus, submitContact } from "@/lib/store/slices/contactSlice";
 
 const inputClass =
   "h-12 w-full border border-line bg-white px-4 text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-ink";
@@ -15,11 +16,20 @@ type Props = {
   locale: Locale;
 };
 
-/** Quote request form — saved to the database through a Server Action. */
+/** Quote request form — state lives in Redux (contact slice), saved to the database by a thunk. */
 export default function ContactForm({ t, productGroups, locale }: Props) {
-  const [state, action, pending] = useActionState<ContactState, FormData>(submitContact, { status: "idle" });
+  const dispatch = useAppDispatch();
+  const status = useAppSelector(selectContactStatus);
 
-  if (state.status === "success") {
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fields = Object.fromEntries(
+      [...new FormData(e.currentTarget).entries()].map(([k, v]) => [k, String(v)]),
+    );
+    dispatch(submitContact({ ...fields, locale }));
+  };
+
+  if (status === "succeeded") {
     return (
       <div role="status" className="border-t border-ink pt-8">
         <h2 className="text-2xl font-medium tracking-tight">{t.title}</h2>
@@ -29,11 +39,10 @@ export default function ContactForm({ t, productGroups, locale }: Props) {
   }
 
   return (
-    <form action={action}>
+    <form onSubmit={onSubmit}>
       <h2 className="text-2xl font-medium tracking-tight">{t.title}</h2>
       <p className="mt-3 text-muted">{t.text}</p>
 
-      <input type="hidden" name="locale" value={locale} />
       {/* Honeypot: hidden from people, filled by bots */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
@@ -71,13 +80,13 @@ export default function ContactForm({ t, productGroups, locale }: Props) {
 
       <button
         type="submit"
-        disabled={pending}
+        disabled={status === "loading"}
         className="mt-8 inline-flex h-12 w-full items-center justify-center bg-ink px-6 text-sm font-medium text-white transition-colors hover:bg-neutral-800 disabled:opacity-60 sm:w-auto"
       >
-        {pending ? "…" : t.submit}
+        {status === "loading" ? "…" : t.submit}
       </button>
 
-      {state.status === "error" && (
+      {status === "failed" && (
         <p className="mt-4 text-sm text-red-700" role="alert">
           {t.error}{" "}
           <a href={`mailto:${contact.email}`} className="underline underline-offset-4">

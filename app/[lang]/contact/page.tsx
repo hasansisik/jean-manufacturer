@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { contact } from "@/data/site";
 import { getDictionary, getLocale } from "@/i18n/server";
-import { alternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
+import PageSchema from "@/components/seo/PageSchema";
 import PageHero from "@/components/sections/PageHero";
 import ContactForm from "@/components/sections/ContactForm";
 import ContactInfo from "@/components/sections/ContactInfo";
@@ -9,11 +10,12 @@ import Section from "@/components/ui/Section";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
-  return {
+  return pageMetadata({
+    locale,
+    path: "/contact",
     title: t.pages.contact.metaTitle,
     description: t.pages.contact.metaDescription,
-    alternates: alternates("/contact", locale),
-  };
+  });
 }
 
 export default async function ContactPage() {
@@ -22,6 +24,13 @@ export default async function ContactPage() {
 
   return (
     <>
+      <PageSchema
+        path="/contact"
+        title={t.pages.contact.metaTitle}
+        description={t.pages.contact.metaDescription}
+        type="ContactPage"
+        crumbs={[{ name: t.nav.contact, path: "/contact" }]}
+      />
       <PageHero title={p.title} text={p.text} />
 
       <Section>

@@ -4,7 +4,7 @@
  * the API URL and admin token never reach the browser.
  */
 
-const API_URL = (process.env.API_URL || "http://localhost:3040").replace(/\/$/, "");
+export const API_URL = (process.env.API_URL || "http://localhost:3040").replace(/\/$/, "");
 
 export class ApiError extends Error {
   constructor(

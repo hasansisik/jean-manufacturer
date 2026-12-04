@@ -1,37 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useTransition } from "react";
-import { toast } from "sonner";
+import { useRef } from "react";
 import { ImageUp, Loader2, X } from "lucide-react";
-import { uploadImage } from "@/app/(admin)/actions";
 import { Button } from "@/components/admin/ui/button";
 
-type Value = { url: string; publicId?: string } | null;
+type Props = {
+  value: { url: string; publicId?: string } | null;
+  uploading: boolean;
+  onSelect: (file: File) => void;
+  onRemove: () => void;
+};
 
-const MAX_BYTES = 8 * 1024 * 1024;
-
-/** Uploads an image to Cloudinary (via a Server Action) and shows a preview. */
-export default function ImageUpload({ value, onChange }: { value: Value; onChange: (value: Value) => void }) {
+/** Presentational image picker; the upload itself is a Redux thunk (uploadCover). */
+export default function ImageUpload({ value, uploading, onSelect, onRemove }: Props) {
   const input = useRef<HTMLInputElement>(null);
-  const [pending, startTransition] = useTransition();
-
-  const onFile = (file?: File) => {
-    if (!file) return;
-    if (file.size > MAX_BYTES) {
-      toast.error("Görsel en fazla 8 MB olabilir.");
-      return;
-    }
-    const form = new FormData();
-    form.append("image", file);
-    startTransition(async () => {
-      const res = await uploadImage(form);
-      if (res.ok && res.data) {
-        onChange(res.data);
-        toast.success("Görsel yüklendi.");
-      } else if (!res.ok) toast.error(res.error);
-    });
-  };
 
   return (
     <div className="grid gap-3">
@@ -44,7 +27,7 @@ export default function ImageUpload({ value, onChange }: { value: Value; onChang
               size="icon"
               variant="secondary"
               className="absolute right-2 top-2 size-7"
-              onClick={() => onChange(null)}
+              onClick={onRemove}
               aria-label="Görseli kaldır"
             >
               <X />
@@ -60,7 +43,7 @@ export default function ImageUpload({ value, onChange }: { value: Value; onChang
             Görsel seçin
           </button>
         )}
-        {pending && (
+        {uploading && (
           <div className="absolute inset-0 flex items-center justify-center bg-background/70">
             <Loader2 className="size-6 animate-spin" />
           </div>
@@ -72,11 +55,12 @@ export default function ImageUpload({ value, onChange }: { value: Value; onChang
         accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
         className="hidden"
         onChange={(e) => {
-          onFile(e.target.files?.[0]);
+          const file = e.target.files?.[0];
+          if (file) onSelect(file);
           e.target.value = "";
         }}
       />
-      <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => input.current?.click()}>
+      <Button type="button" variant="outline" size="sm" disabled={uploading} onClick={() => input.current?.click()}>
         <ImageUp />
         {value?.url ? "Görseli değiştir" : "Görsel yükle"}
       </Button>

@@ -67,3 +67,22 @@ export type ContactMessage = {
   note?: string;
   createdAt: string;
 };
+
+export type DashboardStats = {
+  stats: {
+    blogs: { published: number; drafts: number; total: number };
+    messages: { new: number; last30Days: number; total: number };
+  };
+  recentMessages: ContactMessage[];
+  recentBlogs: { id: string; slug: string; title: string; isPublished: boolean; updatedAt: string }[];
+};
+
+export type MessageList = {
+  messages: ContactMessage[];
+  total: number;
+  currentPage: number;
+  totalPages: number;
+};
+
+/** Async request lifecycle stored in every data slice. */
+export type RequestStatus = "idle" | "loading" | "succeeded" | "failed";

@@ -37,3 +37,45 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Blog article body (HTML from the rich text editor) ---------- */
+.rich-content {
+  color: color-mix(in srgb, var(--color-ink) 82%, transparent);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.rich-content > * + * { margin-top: 1.25rem; }
+.rich-content h2,
+.rich-content h3,
+.rich-content h4 {
+  color: var(--color-ink);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  scroll-margin-top: 6rem; /* below the fixed header when jumping from the TOC */
+}
+.rich-content h2 { font-size: 1.625rem; margin-top: 3rem; }
+.rich-content h3 { font-size: 1.25rem; margin-top: 2.25rem; }
+.rich-content h4 { font-size: 1.0625rem; margin-top: 1.75rem; }
+.rich-content > :first-child { margin-top: 0; }
+.rich-content strong { color: var(--color-ink); font-weight: 600; }
+.rich-content a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 4px; }
+.rich-content ul { border-top: 1px solid var(--color-line); }
+.rich-content ul > li { border-bottom: 1px solid var(--color-line); padding: 0.75rem 0; }
+.rich-content ol { list-style: decimal; padding-left: 1.5rem; }
+.rich-content ol > li { padding: 0.25rem 0; }
+.rich-content li > p { margin: 0; }
+.rich-content blockquote {
+  border-left: 2px solid var(--color-ink);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  padding-left: 1.5rem;
+}
+.rich-content code { background: var(--color-stone); padding: 0.1em 0.35em; font-size: 0.9em; }
+.rich-content hr { border: 0; border-top: 1px solid var(--color-line); margin: 3rem 0; }
+.rich-content img { width: 100%; height: auto; margin: 2rem 0; }
+.rich-content table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.rich-content th,
+.rich-content td { border-bottom: 1px solid var(--color-line); padding: 0.75rem 0.5rem; text-align: left; vertical-align: top; }
+.rich-content th { color: var(--color-ink); font-weight: 600; border-bottom-color: var(--color-ink); }
+.rich-content .table-scroll { overflow-x: auto; }
