@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { getDictionary, getLocale } from "@/i18n/server";
+import { alternates } from "@/lib/seo";
 import PageHero from "@/components/sections/PageHero";
 import Services from "@/components/sections/Services";
 import ProcessSteps from "@/components/sections/ProcessSteps";
@@ -7,52 +9,40 @@ import Faq from "@/components/sections/Faq";
 import CtaBanner from "@/components/sections/CtaBanner";
 import Section from "@/components/ui/Section";
 
-export const metadata: Metadata = {
-  title: "Private Label Jeans Manufacturing",
-  description:
-    "Private label jeans manufacturer in Turkey: your labels, trims, washes and packaging — produced in our Istanbul denim factory.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
+  return {
+    title: t.pages.privateLabel.metaTitle,
+    description: t.pages.privateLabel.metaDescription,
+    alternates: alternates("/private-label", locale),
+  };
+}
 
-const customisation = [
-  "Woven labels, leather and jacron patches",
-  "Branded buttons, rivets and zip pullers",
-  "Back-pocket embroidery and prints",
-  "Custom fits from your tech pack or sample",
-  "Wash development to your standard",
-  "Hang tags, polybags and export cartons",
-];
+export default async function PrivateLabelPage() {
+  const t = await getDictionary();
+  const p = t.pages.privateLabel;
 
-export default function PrivateLabelPage() {
   return (
     <>
-      <PageHero
-        title="Private label jeans"
-        text="Bring your design — we handle pattern, production, washing and packing under your brand."
-        image="/images/gallery/6.jpeg"
-      />
+      <PageHero title={p.title} text={p.text} image="/images/gallery/6.jpeg" />
 
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="relative aspect-square overflow-hidden bg-stone">
             <Image
               src="/images/gallery/5.jpeg"
-              alt="Light wash private label jeans"
+              alt={p.imageAlt}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
           </div>
           <div>
-            <p className="mb-4 text-sm font-medium text-muted">Your label or ours</p>
-            <h2 className="text-3xl font-medium leading-tight tracking-tight md:text-4xl">
-              Every detail carries your name
-            </h2>
-            <p className="mt-6 text-base leading-relaxed text-muted md:text-lg">
-              From the first fit sample to the final carton, your jeans are made to your specification and finished
-              with your branding.
-            </p>
+            <p className="mb-4 text-sm font-medium text-muted">{p.label}</p>
+            <h2 className="text-3xl font-medium leading-tight tracking-tight md:text-4xl">{p.sectionTitle}</h2>
+            <p className="mt-6 text-base leading-relaxed text-muted md:text-lg">{p.sectionText}</p>
             <ul className="mt-10 border-t border-ink">
-              {customisation.map((c) => (
+              {p.customisation.map((c) => (
                 <li key={c} className="border-b border-line py-4">
                   {c}
                 </li>
@@ -62,10 +52,10 @@ export default function PrivateLabelPage() {
         </div>
       </Section>
 
-      <Services title="What's included" />
+      <Services title={p.servicesTitle} />
       <ProcessSteps />
       <Faq />
-      <CtaBanner title="Send us your tech pack" />
+      <CtaBanner title={p.ctaTitle} />
     </>
   );
 }

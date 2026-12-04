@@ -1,21 +1,21 @@
-import { faqs } from "@/data/site";
+import { getDictionary } from "@/i18n/server";
 import Section from "@/components/ui/Section";
 
 /** Accordion built on native <details> — no client JS required. */
-export default function Faq() {
+export default async function Faq() {
+  const t = await getDictionary();
+
   return (
     <Section tone="stone">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
-          <p className="mb-4 text-sm font-medium text-muted">FAQ</p>
-          <h2 className="text-3xl font-medium leading-tight tracking-tight md:text-4xl">Frequently asked questions</h2>
-          <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
-            Can’t find your answer? Message us on WhatsApp or send an email.
-          </p>
+          <p className="mb-4 text-sm font-medium text-muted">{t.faq.label}</p>
+          <h2 className="text-3xl font-medium leading-tight tracking-tight md:text-4xl">{t.faq.title}</h2>
+          <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">{t.faq.text}</p>
         </div>
 
         <div className="border-t border-ink lg:col-span-8">
-          {faqs.map((f) => (
+          {t.faq.items.map((f) => (
             <details key={f.q} className="group border-b border-line">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-medium [&::-webkit-details-marker]:hidden">
                 {f.q}

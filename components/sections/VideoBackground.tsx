@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/ui/Icon";
 
-type Props = { src: string; poster: string };
+type Props = { src: string; poster: string; pauseLabel: string; playLabel: string };
 
 /** Muted, looping background video with an accessible pause toggle. */
-export default function VideoBackground({ src, poster }: Props) {
+export default function VideoBackground({ src, poster, pauseLabel, playLabel }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(true);
 
@@ -44,7 +44,7 @@ export default function VideoBackground({ src, poster }: Props) {
         type="button"
         onClick={toggle}
         className="absolute right-5 top-24 z-20 flex h-10 w-10 items-center justify-center border border-white/30 text-white transition-colors hover:border-white md:right-8 md:top-28"
-        aria-label={playing ? "Pause background video" : "Play background video"}
+        aria-label={playing ? pauseLabel : playLabel}
       >
         <Icon name={playing ? "pause" : "play"} className="h-4 w-4" />
       </button>

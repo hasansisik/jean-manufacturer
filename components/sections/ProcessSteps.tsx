@@ -1,23 +1,25 @@
-import { processSteps } from "@/data/site";
+import { getDictionary } from "@/i18n/server";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import FeatureGrid from "@/components/ui/FeatureGrid";
 import Button from "@/components/ui/Button";
 
-export default function ProcessSteps() {
+export default async function ProcessSteps() {
+  const t = await getDictionary();
+
   return (
     <Section>
       <SectionHeading
-        label="How we work"
-        title="From tech pack to shipment"
-        text="A clear four-step process that keeps your order on time and on spec."
+        label={t.process.label}
+        title={t.process.title}
+        text={t.process.text}
         action={
           <Button href="/contact" variant="secondary">
-            Send your tech pack
+            {t.common.sendTechPack}
           </Button>
         }
       />
-      <FeatureGrid items={processSteps} />
+      <FeatureGrid items={t.process.items} />
     </Section>
   );
 }

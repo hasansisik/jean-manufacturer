@@ -1,18 +1,20 @@
-import { services } from "@/data/site";
+import { getDictionary } from "@/i18n/server";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import FeatureGrid from "@/components/ui/FeatureGrid";
 
-type Props = { title?: string; text?: string };
+export default async function Services({ title }: { title?: string }) {
+  const t = await getDictionary();
 
-export default function Services({
-  title = "Full-service denim production",
-  text = "One partner for every step of your private label jeans line.",
-}: Props) {
   return (
     <Section tone="dark">
-      <SectionHeading label="What we do" title={title} text={text} tone="light" />
-      <FeatureGrid items={services} tone="dark" />
+      <SectionHeading
+        label={t.services.label}
+        title={title ?? t.services.title}
+        text={t.services.text}
+        tone="light"
+      />
+      <FeatureGrid items={t.services.items} tone="dark" />
     </Section>
   );
 }

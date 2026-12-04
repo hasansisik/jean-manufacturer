@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getDictionary, getLocale } from "@/i18n/server";
+import { alternates } from "@/lib/seo";
 import PageHero from "@/components/sections/PageHero";
 import StatsBar from "@/components/sections/StatsBar";
 import ProductionUnits from "@/components/sections/ProductionUnits";
@@ -6,20 +8,21 @@ import FactoryFacts from "@/components/sections/FactoryFacts";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import CtaBanner from "@/components/sections/CtaBanner";
 
-export const metadata: Metadata = {
-  title: "Production",
-  description:
-    "Pattern & sampling, cutting, embroidery, sewing, washing and packing units in our Istanbul jeans factory. Capacity 10,000 pcs/month.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
+  return {
+    title: t.pages.production.metaTitle,
+    description: t.pages.production.metaDescription,
+    alternates: alternates("/production", locale),
+  };
+}
 
-export default function ProductionPage() {
+export default async function ProductionPage() {
+  const t = await getDictionary();
+
   return (
     <>
-      <PageHero
-        title="Production"
-        text="An all-in-one plant in Istanbul with zero-tolerance quality control at every step."
-        image="/images/company/3.jpg"
-      />
+      <PageHero title={t.pages.production.title} text={t.pages.production.text} image="/images/company/3.jpg" />
       <StatsBar />
       <ProductionUnits />
       <FactoryFacts />

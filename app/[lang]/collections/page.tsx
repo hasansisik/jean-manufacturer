@@ -1,31 +1,34 @@
 import type { Metadata } from "next";
-import { productGroups } from "@/data/site";
+import { getDictionary, getLocale } from "@/i18n/server";
+import { alternates } from "@/lib/seo";
 import PageHero from "@/components/sections/PageHero";
 import CollectionsGrid from "@/components/sections/CollectionsGrid";
 import Gallery from "@/components/sections/Gallery";
 import CtaBanner from "@/components/sections/CtaBanner";
 import Container from "@/components/ui/Container";
 
-export const metadata: Metadata = {
-  title: "Collections",
-  description:
-    "Skinny, ripped, vintage, black and light-wash jeans, plus denim shirts, skirts, jackets and shorts — manufactured to order in Turkey.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
+  return {
+    title: t.pages.collections.metaTitle,
+    description: t.pages.collections.metaDescription,
+    alternates: alternates("/collections", locale),
+  };
+}
 
-export default function CollectionsPage() {
+export default async function CollectionsPage() {
+  const t = await getDictionary();
+  const p = t.pages.collections;
+
   return (
     <>
-      <PageHero
-        title="Collections"
-        text="All kinds of denim — men's, women's and children's — produced to your order. We also keep jeans in stock."
-        image="/images/gallery/12.jpeg"
-      />
+      <PageHero title={p.title} text={p.text} image="/images/gallery/12.jpeg" />
 
       <div className="border-b border-line">
         <Container>
           <ul className="flex flex-wrap gap-x-8 gap-y-3 py-8 text-sm text-muted">
-            {productGroups.map((p) => (
-              <li key={p}>{p}</li>
+            {t.productGroups.map((g) => (
+              <li key={g}>{g}</li>
             ))}
           </ul>
         </Container>
@@ -33,10 +36,7 @@ export default function CollectionsPage() {
 
       <CollectionsGrid showHeading={false} />
       <Gallery />
-      <CtaBanner
-        title="Don't see your style?"
-        text="Send us a photo or sample — our pattern unit can develop any denim design."
-      />
+      <CtaBanner title={p.ctaTitle} text={p.ctaText} />
     </>
   );
 }

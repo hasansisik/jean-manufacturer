@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { localizeHref } from "@/i18n/config";
+import { getLocale } from "@/i18n/server";
 
 type Variant = "primary" | "secondary" | "light" | "outline-light";
 
@@ -17,7 +19,8 @@ const variants: Record<Variant, string> = {
   "outline-light": "border border-white/40 text-white hover:border-white",
 };
 
-export default function Button({ href, children, variant = "primary", className = "" }: Props) {
+/** Internal hrefs are automatically prefixed with the current locale. */
+export default async function Button({ href, children, variant = "primary", className = "" }: Props) {
   const classes = `inline-flex h-12 items-center justify-center gap-2 px-6 text-sm font-medium transition-colors ${variants[variant]} ${className}`;
 
   if (/^(https?:|mailto:|tel:)/.test(href)) {
@@ -34,8 +37,9 @@ export default function Button({ href, children, variant = "primary", className 
     );
   }
 
+  const locale = await getLocale();
   return (
-    <Link href={href} className={classes}>
+    <Link href={localizeHref(href, locale)} className={classes}>
       {children}
     </Link>
   );

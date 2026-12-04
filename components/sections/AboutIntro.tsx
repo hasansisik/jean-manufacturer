@@ -1,16 +1,18 @@
 import Image from "next/image";
-import { company, productGroups } from "@/data/site";
+import { getDictionary } from "@/i18n/server";
 import Section from "@/components/ui/Section";
 import Button from "@/components/ui/Button";
 
-export default function AboutIntro() {
+export default async function AboutIntro() {
+  const t = await getDictionary();
+
   return (
     <Section>
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <div className="relative aspect-[4/5] overflow-hidden bg-stone">
           <Image
             src="/images/gallery/8.jpeg"
-            alt="Distressed private label jeans produced by EIC"
+            alt={t.gallery.alt}
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
@@ -18,18 +20,13 @@ export default function AboutIntro() {
         </div>
 
         <div>
-          <p className="mb-4 text-sm font-medium text-muted">About us</p>
-          <h2 className="text-3xl font-medium leading-tight tracking-tight md:text-4xl">
-            We want to manufacture for you.
-          </h2>
-          <p className="mt-6 text-base leading-relaxed text-muted md:text-lg">{company.description}</p>
-          <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
-            Pattern & sampling, cutting, embroidery, sewing, washing and packing are all done in our own plant — one
-            partner from first sketch to final carton.
-          </p>
+          <p className="mb-4 text-sm font-medium text-muted">{t.aboutIntro.label}</p>
+          <h2 className="text-3xl font-medium leading-tight tracking-tight md:text-4xl">{t.aboutIntro.title}</h2>
+          <p className="mt-6 text-base leading-relaxed text-muted md:text-lg">{t.company.description}</p>
+          <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">{t.aboutIntro.text}</p>
 
           <ul className="mt-10 grid grid-cols-2 border-t border-line">
-            {productGroups.slice(0, 6).map((p) => (
+            {t.productGroups.slice(0, 6).map((p) => (
               <li key={p} className="border-b border-line py-4 text-sm">
                 {p}
               </li>
@@ -38,7 +35,7 @@ export default function AboutIntro() {
 
           <div className="mt-10">
             <Button href="/about" variant="secondary">
-              More about us
+              {t.common.moreAboutUs}
             </Button>
           </div>
         </div>

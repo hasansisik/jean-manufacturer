@@ -5,6 +5,7 @@ import CollectionsGrid from "@/components/sections/CollectionsGrid";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import WhyUs from "@/components/sections/WhyUs";
 import Gallery from "@/components/sections/Gallery";
+import LatestPosts from "@/components/blog/LatestPosts";
 import Faq from "@/components/sections/Faq";
 import CtaBanner from "@/components/sections/CtaBanner";
 
@@ -18,6 +19,7 @@ export default function HomePage() {
       <ProcessSteps />
       <WhyUs />
       <Gallery limit={8} />
+      <LatestPosts />
       <Faq />
       <CtaBanner />
     </>

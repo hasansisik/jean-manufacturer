@@ -1,18 +1,22 @@
 import { contact, company } from "@/data/site";
+import { getDictionary } from "@/i18n/server";
 
-const items = [
-  { label: "Address", value: `${contact.address}, ${contact.city}` },
-  { label: "Phone", value: contact.phone, href: contact.phoneHref },
-  { label: "WhatsApp", value: contact.whatsapp, href: contact.whatsappHref },
-  { label: "Email", value: contact.email, href: `mailto:${contact.email}` },
-  { label: "Fax", value: contact.fax },
-];
+export default async function ContactInfo() {
+  const t = await getDictionary();
+  const items = [
+    { label: t.contactInfo.address, value: `${contact.address}, ${contact.city}` },
+    { label: t.contactInfo.phone, value: contact.phone, href: contact.phoneHref },
+    { label: t.contactInfo.whatsapp, value: contact.whatsapp, href: contact.whatsappHref },
+    { label: t.contactInfo.email, value: contact.email, href: `mailto:${contact.email}` },
+    { label: t.contactInfo.fax, value: contact.fax },
+  ];
 
-export default function ContactInfo() {
   return (
     <div>
-      <h2 className="text-2xl font-medium tracking-tight">Contact details</h2>
-      <p className="mt-3 text-muted">{company.legalName} — manufacturing plant in Istanbul.</p>
+      <h2 className="text-2xl font-medium tracking-tight">{t.contactInfo.title}</h2>
+      <p className="mt-3 text-muted">
+        {company.legalName} — {t.contactInfo.plant}
+      </p>
       <dl className="mt-8 border-t border-ink">
         {items.map((i) => (
           <div key={i.label} className="border-b border-line py-4">
