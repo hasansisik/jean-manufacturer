@@ -14,7 +14,7 @@ const PAGES: { path: string; priority: number; changeFrequency: "daily" | "weekl
   { path: "/blog", priority: 0.8, changeFrequency: "daily" },
 ];
 
-/** Every page in all 9 languages, each entry linking its translations (hreflang). */
+/** Every page in all languages, each entry linking its translations (hreflang). */
 function entry(path: string, options: Omit<MetadataRoute.Sitemap[number], "url" | "alternates">) {
   const languages = {
     ...Object.fromEntries(locales.map((l) => [localeTags[l], absoluteUrl(localizeHref(path, l))])),

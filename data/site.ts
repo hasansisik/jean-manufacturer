@@ -46,9 +46,8 @@ export const hero = {
 /** Numbers are formatted per locale at render time (10,000 / 10.000 / 10 000). */
 export const stats: { key: keyof Dictionary["stats"]; value: number; suffix?: string }[] = [
   { key: "years", value: 30, suffix: "+" },
-  { key: "capacity", value: 10000 },
-  { key: "area", value: 600, suffix: " m²" },
-  { key: "washing", value: 85 },
+  { key: "capacity", value: 15000 },
+  { key: "area", value: 700, suffix: " m²" },
 ];
 
 export type CollectionKey = keyof Dictionary["collections"]["items"];

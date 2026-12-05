@@ -7,7 +7,7 @@ const en = {
   meta: {
     title: "Private Label Jeans Manufacturer in Turkey",
     description:
-      "IEC is a private label jeans manufacturer in Istanbul, Turkey. Men's, women's and children's denim — pattern, cutting, sewing, washing and packing under one roof. 10,000 pcs/month.",
+      "IEC is a private label jeans manufacturer in Istanbul, Turkey. Men's, women's and children's denim — pattern, cutting, sewing, washing and packing under one roof. 15,000 pcs/month.",
   },
 
   nav: {
@@ -54,7 +54,6 @@ const en = {
     years: "Years of experience",
     capacity: "Pieces per month",
     area: "Production area",
-    washing: "Washing & drying machines",
   },
 
   aboutIntro: {
@@ -178,7 +177,7 @@ const en = {
       },
       {
         title: "Latest technology",
-        text: "30 special automatic machines and 85 automatic washing & drying machines.",
+        text: "Latest-technology sewing machines and an in-house washing & finishing unit.",
       },
       {
         title: "Export experience",
@@ -213,11 +212,11 @@ const en = {
       },
       {
         q: "What is your production capacity?",
-        a: "Our Istanbul plant produces up to 10,000 pieces per month on 600 m², with 30 special automatic sewing machines and 85 automatic washing & drying machines.",
+        a: "Our Istanbul plant produces up to 15,000 pieces per month on 700 m², with latest-technology sewing machines.",
       },
       {
         q: "What is the minimum order quantity?",
-        a: "MOQ depends on the fabric, wash and trims you choose. Send us your style details and quantities and we will confirm it in your quote.",
+        a: "Orders start from 100–150 pieces per style. The exact quantity depends on the fabric, wash and trims you choose — send us your style details and we will confirm it in your quote.",
       },
       {
         q: "Do you have jeans in stock?",
@@ -232,7 +231,7 @@ const en = {
 
   cta: {
     title: "Ready to launch your denim line?",
-    text: "Send your designs and quantities — we'll get back to you with a quote.",
+    text: "Send your designs and quantities — orders start from 100–150 pieces per style. We'll get back to you with a quote.",
   },
 
   units: {
@@ -257,13 +256,13 @@ const en = {
       },
       sewing: {
         title: "Sewing",
-        text: "An integrated denim & woven sewing line equipped with 30 special automatic machines.",
-        facts: ["30 automatic machines", "Denim & woven", "Inline QC"],
+        text: "An integrated denim & woven sewing line equipped with latest-technology machines.",
+        facts: ["Latest-technology machines", "Denim & woven", "Inline QC"],
       },
       washing: {
         title: "Washing & fashion",
         text: "Our washing & fashion unit gives every jean its character — from rinse to heavy destroy.",
-        facts: ["85 washing & drying machines", "Stone / enzyme / bleach", "Hand distressing"],
+        facts: ["Wash development & samples", "Stone / enzyme / bleach", "Hand distressing"],
       },
       packing: {
         title: "Quality control & packing",
@@ -279,11 +278,10 @@ const en = {
     imageAlt: "Inside the IEC factory in Esenler, Istanbul",
     facts: [
       { label: "Location", value: "Esenler, Istanbul" },
-      { label: "Production area", value: "600 m²" },
-      { label: "Monthly capacity", value: "10,000 pcs" },
+      { label: "Production area", value: "700 m²" },
+      { label: "Monthly capacity", value: "15,000 pcs" },
       { label: "Team", value: "25 employees" },
-      { label: "Sewing unit", value: "30 special automatic machines" },
-      { label: "Washing unit", value: "85 automatic washing & drying machines" },
+      { label: "Sewing unit", value: "Latest-technology automatic machines" },
       { label: "Field", value: "Integrated denim & woven production" },
     ],
   },
@@ -312,7 +310,7 @@ const en = {
       storyTitle: "Three decades of denim",
       paragraphs: [
         "Commitment, highest technology and craftsmanship — these three words describe IEC. With more than thirty years in the field, we create fashion garments for several world brands and continuously add new products based on customer input and our own R&D.",
-        "Our reputation, nationwide and worldwide, is built on high technology and strict quality control standards. Denim pants, shirts and skirts are produced in our Esenler, Istanbul plant by a team of 25 on 600 m², with a capacity of 10,000 units per month.",
+        "Our reputation, nationwide and worldwide, is built on high technology and strict quality control standards. Denim pants, shirts and skirts are produced in our Esenler, Istanbul plant by a team of 25 on 700 m², with a capacity of 15,000 units per month.",
         "We thank our customers for their trust and remain committed to high integrity, high standards, superior products, competitive pricing and outstanding customer service.",
       ],
       photoAlts: [
@@ -355,7 +353,7 @@ const en = {
     production: {
       metaTitle: "Production",
       metaDescription:
-        "Pattern & sampling, cutting, embroidery, sewing, washing and packing units in our Istanbul jeans factory. Capacity 10,000 pcs/month.",
+        "Pattern & sampling, cutting, embroidery, sewing, washing and packing units in our Istanbul jeans factory. Capacity 15,000 pcs/month.",
       title: "Production",
       text: "An all-in-one plant in Istanbul with zero-tolerance quality control at every step.",
     },

@@ -35,6 +35,12 @@ export function proxy(request: NextRequest) {
     return;
   }
 
+  // Chinese was removed: send old /zh/... links to the English page (permanent)
+  if (pathname === "/zh" || pathname.startsWith("/zh/")) {
+    request.nextUrl.pathname = `/en${pathname.slice(3)}`;
+    return NextResponse.redirect(request.nextUrl, 308);
+  }
+
   const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
   if (hasLocale) return;
 

@@ -4,7 +4,7 @@ const it: Dictionary = {
   meta: {
     title: "Produttore di jeans private label in Turchia",
     description:
-      "IEC è un produttore di jeans private label a Istanbul, in Turchia. Denim uomo, donna e bambino — modelli, taglio, cucito, lavaggio e confezionamento sotto un unico tetto. 10.000 capi/mese.",
+      "IEC è un produttore di jeans private label a Istanbul, in Turchia. Denim uomo, donna e bambino — modelli, taglio, cucito, lavaggio e confezionamento sotto un unico tetto. 15.000 capi/mese.",
   },
 
   nav: {
@@ -51,7 +51,6 @@ const it: Dictionary = {
     years: "Anni di esperienza",
     capacity: "Capi al mese",
     area: "Area produttiva",
-    washing: "Macchine di lavaggio e asciugatura",
   },
 
   aboutIntro: {
@@ -175,7 +174,7 @@ const it: Dictionary = {
       },
       {
         title: "Tecnologia all'avanguardia",
-        text: "30 macchine automatiche speciali e 85 macchine automatiche di lavaggio e asciugatura.",
+        text: "Macchine da cucire di ultima tecnologia e un reparto interno di lavaggio e finissaggio.",
       },
       {
         title: "Esperienza nell'export",
@@ -210,11 +209,11 @@ const it: Dictionary = {
       },
       {
         q: "Qual è la vostra capacità produttiva?",
-        a: "Il nostro stabilimento di Istanbul produce fino a 10.000 capi al mese su 600 m², con 30 macchine da cucire automatiche speciali e 85 macchine automatiche di lavaggio e asciugatura.",
+        a: "Il nostro stabilimento di Istanbul produce fino a 15.000 capi al mese su 700 m², con macchine da cucire di ultima tecnologia.",
       },
       {
         q: "Qual è il quantitativo minimo d'ordine?",
-        a: "Il MOQ dipende dal tessuto, dal lavaggio e dagli accessori scelti. Inviateci i dettagli dei modelli e le quantità e lo confermeremo nel preventivo.",
+        a: "Gli ordini partono da 100–150 capi per modello. Il quantitativo esatto dipende dal tessuto, dal lavaggio e dagli accessori scelti: inviateci i dettagli dei modelli e lo confermeremo nel preventivo.",
       },
       {
         q: "Avete jeans a stock?",
@@ -229,7 +228,7 @@ const it: Dictionary = {
 
   cta: {
     title: "Pronti a lanciare la vostra linea denim?",
-    text: "Inviateci design e quantità — vi risponderemo con un preventivo.",
+    text: "Inviateci design e quantità — gli ordini partono da 100–150 capi per modello. Vi risponderemo con un preventivo.",
   },
 
   units: {
@@ -254,13 +253,13 @@ const it: Dictionary = {
       },
       sewing: {
         title: "Cucito",
-        text: "Una linea di cucito integrata per denim e tessuti ortogonali, dotata di 30 macchine automatiche speciali.",
-        facts: ["30 macchine automatiche", "Denim e ortogonali", "Controllo qualità in linea"],
+        text: "Una linea di cucito integrata per denim e tessuti ortogonali, dotata di macchine di ultima tecnologia.",
+        facts: ["Macchine di ultima tecnologia", "Denim e ortogonali", "Controllo qualità in linea"],
       },
       washing: {
         title: "Lavaggio e fashion",
         text: "Il nostro reparto lavaggio e fashion dà carattere a ogni jeans — dal rinse al destroy più marcato.",
-        facts: ["85 macchine di lavaggio e asciugatura", "Stone / enzyme / bleach", "Distressing a mano"],
+        facts: ["Sviluppo dei lavaggi", "Stone / enzyme / bleach", "Distressing a mano"],
       },
       packing: {
         title: "Controllo qualità e confezionamento",
@@ -276,11 +275,10 @@ const it: Dictionary = {
     imageAlt: "All'interno della fabbrica IEC a Esenler, Istanbul",
     facts: [
       { label: "Sede", value: "Esenler, Istanbul" },
-      { label: "Area produttiva", value: "600 m²" },
-      { label: "Capacità mensile", value: "10.000 capi" },
+      { label: "Area produttiva", value: "700 m²" },
+      { label: "Capacità mensile", value: "15.000 capi" },
       { label: "Team", value: "25 dipendenti" },
-      { label: "Reparto cucito", value: "30 macchine automatiche speciali" },
-      { label: "Reparto lavaggio", value: "85 macchine automatiche di lavaggio e asciugatura" },
+      { label: "Reparto cucito", value: "Macchine automatiche di ultima tecnologia" },
       { label: "Settore", value: "Produzione integrata denim e tessuti ortogonali" },
     ],
   },
@@ -309,7 +307,7 @@ const it: Dictionary = {
       storyTitle: "Tre decenni di denim",
       paragraphs: [
         "Impegno, tecnologia all'avanguardia e maestria artigianale: queste tre parole descrivono IEC. Con oltre trent'anni di attività nel settore, realizziamo capi moda per diversi brand internazionali e ampliamo costantemente la gamma grazie ai feedback dei clienti e alla nostra ricerca e sviluppo.",
-        "La nostra reputazione, in Turchia e nel mondo, si fonda su tecnologia avanzata e rigorosi standard di controllo qualità. Pantaloni, camicie e gonne in denim sono prodotti nel nostro stabilimento di Esenler, Istanbul, da un team di 25 persone su 600 m², con una capacità di 10.000 capi al mese.",
+        "La nostra reputazione, in Turchia e nel mondo, si fonda su tecnologia avanzata e rigorosi standard di controllo qualità. Pantaloni, camicie e gonne in denim sono prodotti nel nostro stabilimento di Esenler, Istanbul, da un team di 25 persone su 700 m², con una capacità di 15.000 capi al mese.",
         "Ringraziamo i nostri clienti per la fiducia e restiamo impegnati a garantire massima integrità, standard elevati, prodotti di qualità superiore, prezzi competitivi e un servizio clienti eccellente.",
       ],
       photoAlts: [
@@ -352,7 +350,7 @@ const it: Dictionary = {
     production: {
       metaTitle: "Produzione",
       metaDescription:
-        "Reparti di modelli e campionatura, taglio, ricamo, cucito, lavaggio e confezionamento nella nostra fabbrica di jeans a Istanbul. Capacità 10.000 capi/mese.",
+        "Reparti di modelli e campionatura, taglio, ricamo, cucito, lavaggio e confezionamento nella nostra fabbrica di jeans a Istanbul. Capacità 15.000 capi/mese.",
       title: "Produzione",
       text: "Uno stabilimento completo a Istanbul con controllo qualità a tolleranza zero in ogni fase.",
     },

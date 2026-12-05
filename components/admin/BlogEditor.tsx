@@ -132,7 +132,7 @@ export default function BlogEditor({ id }: { id?: string }) {
     <>
       {header}
       <div className="grid gap-6 p-6 xl:grid-cols-[1fr_340px]">
-        {/* Content in 9 languages — overflow visible so the editor toolbar can stick while scrolling */}
+        {/* Content in every language — overflow visible so the editor toolbar can stick while scrolling */}
         <Card className="overflow-visible!">
           <CardHeader>
             <CardTitle>İçerik</CardTitle>

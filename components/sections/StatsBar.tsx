@@ -10,7 +10,7 @@ export default async function StatsBar() {
   return (
     <section className="border-b border-line bg-white">
       <Container>
-        <dl className="grid grid-cols-2 gap-y-8 py-12 md:grid-cols-4 md:py-16">
+        <dl className="grid grid-cols-2 gap-y-8 py-12 md:grid-cols-3 md:py-16">
           {stats.map((s) => (
             <div key={s.key}>
               <dd className="text-2xl font-medium tracking-tight md:text-3xl">

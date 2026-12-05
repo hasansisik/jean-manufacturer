@@ -1,4 +1,4 @@
-export const locales = ["en", "tr", "fr", "es", "it", "zh", "nl", "az", "de"] as const;
+export const locales = ["en", "tr", "fr", "es", "it", "nl", "az", "de"] as const;
 
 export type Locale = (typeof locales)[number];
 
@@ -11,7 +11,6 @@ export const localeNames: Record<Locale, string> = {
   fr: "Français",
   es: "Español",
   it: "Italiano",
-  zh: "中文",
   nl: "Nederlands",
   az: "Azərbaycanca",
   de: "Deutsch",
@@ -24,7 +23,6 @@ export const localeTags: Record<Locale, string> = {
   fr: "fr",
   es: "es",
   it: "it",
-  zh: "zh-CN",
   nl: "nl",
   az: "az",
   de: "de",

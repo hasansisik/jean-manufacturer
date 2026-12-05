@@ -4,7 +4,7 @@ const fr: Dictionary = {
   meta: {
     title: "Fabricant de jeans en private label en Turquie",
     description:
-      "IEC est un fabricant de jeans en private label à Istanbul, en Turquie. Denim homme, femme et enfant — patronage, coupe, couture, délavage et conditionnement sous un même toit. 10 000 pièces/mois.",
+      "IEC est un fabricant de jeans en private label à Istanbul, en Turquie. Denim homme, femme et enfant — patronage, coupe, couture, délavage et conditionnement sous un même toit. 15 000 pièces/mois.",
   },
 
   nav: {
@@ -51,7 +51,6 @@ const fr: Dictionary = {
     years: "Années d’expérience",
     capacity: "Pièces par mois",
     area: "Surface de production",
-    washing: "Machines de lavage et séchage",
   },
 
   aboutIntro: {
@@ -175,7 +174,7 @@ const fr: Dictionary = {
       },
       {
         title: "Technologie de pointe",
-        text: "30 machines automatiques spéciales et 85 machines automatiques de lavage et séchage.",
+        text: "Des machines à coudre de dernière technologie et une unité de délavage et de finition intégrée.",
       },
       {
         title: "Expérience à l’export",
@@ -210,11 +209,11 @@ const fr: Dictionary = {
       },
       {
         q: "Quelle est votre capacité de production ?",
-        a: "Notre usine d’Istanbul produit jusqu’à 10 000 pièces par mois sur 600 m², avec 30 machines à coudre automatiques spéciales et 85 machines automatiques de lavage et séchage.",
+        a: "Notre usine d’Istanbul produit jusqu’à 15 000 pièces par mois sur 700 m², avec des machines à coudre de dernière technologie.",
       },
       {
         q: "Quelle est la quantité minimum de commande ?",
-        a: "Le MOQ dépend du tissu, du délavage et des fournitures choisis. Envoyez-nous les détails de vos modèles et quantités, nous le confirmerons dans votre devis.",
+        a: "Les commandes commencent à partir de 100–150 pièces par modèle. La quantité exacte dépend du tissu, du délavage et des fournitures choisis — envoyez-nous les détails de vos modèles, nous la confirmerons dans votre devis.",
       },
       {
         q: "Avez-vous des jeans en stock ?",
@@ -229,7 +228,7 @@ const fr: Dictionary = {
 
   cta: {
     title: "Prêt à lancer votre ligne de denim ?",
-    text: "Envoyez-nous vos modèles et quantités — nous reviendrons vers vous avec un devis.",
+    text: "Envoyez-nous vos modèles et quantités — les commandes commencent à partir de 100–150 pièces par modèle. Nous reviendrons vers vous avec un devis.",
   },
 
   units: {
@@ -254,13 +253,13 @@ const fr: Dictionary = {
       },
       sewing: {
         title: "Couture",
-        text: "Une ligne de couture intégrée denim et chaîne et trame, équipée de 30 machines automatiques spéciales.",
-        facts: ["30 machines automatiques", "Denim et chaîne et trame", "Contrôle qualité en ligne"],
+        text: "Une ligne de couture intégrée denim et chaîne et trame, équipée de machines de dernière technologie.",
+        facts: ["Machines de dernière technologie", "Denim et chaîne et trame", "Contrôle qualité en ligne"],
       },
       washing: {
         title: "Délavage et fashion",
         text: "Notre unité de délavage et fashion donne à chaque jean son caractère — du rinse au destroy intense.",
-        facts: ["85 machines de lavage et séchage", "Stone / enzyme / bleach", "Usures faites main"],
+        facts: ["Développement des délavages", "Stone / enzyme / bleach", "Usures faites main"],
       },
       packing: {
         title: "Contrôle qualité et conditionnement",
@@ -276,11 +275,10 @@ const fr: Dictionary = {
     imageAlt: "À l’intérieur de l’usine IEC à Esenler, Istanbul",
     facts: [
       { label: "Localisation", value: "Esenler, Istanbul" },
-      { label: "Surface de production", value: "600 m²" },
-      { label: "Capacité mensuelle", value: "10 000 pièces" },
+      { label: "Surface de production", value: "700 m²" },
+      { label: "Capacité mensuelle", value: "15 000 pièces" },
       { label: "Équipe", value: "25 employés" },
-      { label: "Unité de couture", value: "30 machines automatiques spéciales" },
-      { label: "Unité de délavage", value: "85 machines automatiques de lavage et séchage" },
+      { label: "Unité de couture", value: "Machines automatiques de dernière technologie" },
       { label: "Domaine", value: "Production intégrée denim et chaîne et trame" },
     ],
   },
@@ -309,7 +307,7 @@ const fr: Dictionary = {
       storyTitle: "Trois décennies de denim",
       paragraphs: [
         "Engagement, technologie de pointe et savoir-faire — ces trois mots définissent IEC. Avec plus de trente ans d’expérience, nous créons des vêtements de mode pour plusieurs marques internationales et développons sans cesse de nouveaux produits grâce aux retours clients et à notre propre R&D.",
-        "Notre réputation, nationale et internationale, repose sur une technologie de pointe et des standards de contrôle qualité stricts. Pantalons, chemises et jupes en denim sont produits dans notre usine d’Esenler, à Istanbul, par une équipe de 25 personnes sur 600 m², avec une capacité de 10 000 pièces par mois.",
+        "Notre réputation, nationale et internationale, repose sur une technologie de pointe et des standards de contrôle qualité stricts. Pantalons, chemises et jupes en denim sont produits dans notre usine d’Esenler, à Istanbul, par une équipe de 25 personnes sur 700 m², avec une capacité de 15 000 pièces par mois.",
         "Nous remercions nos clients pour leur confiance et restons engagés envers l’intégrité, des standards élevés, des produits supérieurs, des prix compétitifs et un service client exceptionnel.",
       ],
       photoAlts: [
@@ -352,7 +350,7 @@ const fr: Dictionary = {
     production: {
       metaTitle: "Production",
       metaDescription:
-        "Unités de patronage et prototypage, coupe, broderie, couture, délavage et conditionnement dans notre usine de jeans à Istanbul. Capacité 10 000 pièces/mois.",
+        "Unités de patronage et prototypage, coupe, broderie, couture, délavage et conditionnement dans notre usine de jeans à Istanbul. Capacité 15 000 pièces/mois.",
       title: "Production",
       text: "Une usine intégrée à Istanbul avec un contrôle qualité tolérance zéro à chaque étape.",
     },

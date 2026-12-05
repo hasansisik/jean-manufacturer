@@ -4,7 +4,7 @@ const nl: Dictionary = {
   meta: {
     title: "Private label jeansproducent in Turkije",
     description:
-      "IEC is een private label jeansproducent in Istanbul, Turkije. Denim voor heren, dames en kinderen — patroon, snijden, naaien, wassen en verpakken onder één dak. 10.000 stuks/maand.",
+      "IEC is een private label jeansproducent in Istanbul, Turkije. Denim voor heren, dames en kinderen — patroon, snijden, naaien, wassen en verpakken onder één dak. 15.000 stuks/maand.",
   },
 
   nav: {
@@ -51,7 +51,6 @@ const nl: Dictionary = {
     years: "Jaar ervaring",
     capacity: "Stuks per maand",
     area: "Productieruimte",
-    washing: "Was- en droogmachines",
   },
 
   aboutIntro: {
@@ -175,7 +174,7 @@ const nl: Dictionary = {
       },
       {
         title: "Nieuwste technologie",
-        text: "30 speciale automatische machines en 85 automatische was- en droogmachines.",
+        text: "Naaimachines met de nieuwste technologie en een eigen was- en afwerkingsafdeling.",
       },
       {
         title: "Exportervaring",
@@ -210,11 +209,11 @@ const nl: Dictionary = {
       },
       {
         q: "Wat is uw productiecapaciteit?",
-        a: "Onze fabriek in Istanbul produceert tot 10.000 stuks per maand op 600 m², met 30 speciale automatische naaimachines en 85 automatische was- en droogmachines.",
+        a: "Onze fabriek in Istanbul produceert tot 15.000 stuks per maand op 700 m², met naaimachines van de nieuwste technologie.",
       },
       {
         q: "Wat is de minimale bestelhoeveelheid?",
-        a: "De MOQ hangt af van de gekozen stof, wassing en fournituren. Stuur ons uw modeldetails en aantallen, dan bevestigen wij deze in uw offerte.",
+        a: "Bestellingen beginnen vanaf 100–150 stuks per model. Het exacte aantal hangt af van de gekozen stof, wassing en fournituren — stuur ons uw modeldetails, dan bevestigen wij het in uw offerte.",
       },
       {
         q: "Heeft u jeans op voorraad?",
@@ -229,7 +228,7 @@ const nl: Dictionary = {
 
   cta: {
     title: "Klaar om uw denimlijn te lanceren?",
-    text: "Stuur uw ontwerpen en aantallen — wij komen bij u terug met een offerte.",
+    text: "Stuur uw ontwerpen en aantallen — bestellingen beginnen vanaf 100–150 stuks per model. Wij komen bij u terug met een offerte.",
   },
 
   units: {
@@ -254,13 +253,13 @@ const nl: Dictionary = {
       },
       sewing: {
         title: "Naaien",
-        text: "Een geïntegreerde naailijn voor denim en geweven stoffen, uitgerust met 30 speciale automatische machines.",
-        facts: ["30 automatische machines", "Denim & geweven", "Inline QC"],
+        text: "Een geïntegreerde naailijn voor denim en geweven stoffen, uitgerust met machines van de nieuwste technologie.",
+        facts: ["Nieuwste technologie", "Denim & geweven", "Inline QC"],
       },
       washing: {
         title: "Wassing & fashion",
         text: "Onze was- en fashionafdeling geeft elke jeans zijn karakter — van rinse tot heavy destroy.",
-        facts: ["85 was- & droogmachines", "Stone / enzyme / bleach", "Handmatige distressing"],
+        facts: ["Wasontwikkeling & samples", "Stone / enzyme / bleach", "Handmatige distressing"],
       },
       packing: {
         title: "Kwaliteitscontrole & verpakking",
@@ -276,11 +275,10 @@ const nl: Dictionary = {
     imageAlt: "In de IEC-fabriek in Esenler, Istanbul",
     facts: [
       { label: "Locatie", value: "Esenler, Istanbul" },
-      { label: "Productieruimte", value: "600 m²" },
-      { label: "Maandcapaciteit", value: "10.000 stuks" },
+      { label: "Productieruimte", value: "700 m²" },
+      { label: "Maandcapaciteit", value: "15.000 stuks" },
       { label: "Team", value: "25 medewerkers" },
-      { label: "Naaiafdeling", value: "30 speciale automatische machines" },
-      { label: "Wasafdeling", value: "85 automatische was- & droogmachines" },
+      { label: "Naaiafdeling", value: "Automatische machines van de nieuwste technologie" },
       { label: "Werkgebied", value: "Geïntegreerde denim- & weefproductie" },
     ],
   },
@@ -309,7 +307,7 @@ const nl: Dictionary = {
       storyTitle: "Drie decennia denim",
       paragraphs: [
         "Toewijding, de nieuwste technologie en vakmanschap — deze drie woorden beschrijven IEC. Met meer dan dertig jaar ervaring in de branche maken wij modekleding voor diverse wereldmerken en voegen wij voortdurend nieuwe producten toe op basis van klantinput en eigen R&D.",
-        "Onze reputatie, nationaal en internationaal, is gebouwd op hoogwaardige technologie en strenge kwaliteitsnormen. Denim broeken, overhemden en rokken worden geproduceerd in onze fabriek in Esenler, Istanbul, door een team van 25 op 600 m², met een capaciteit van 10.000 stuks per maand.",
+        "Onze reputatie, nationaal en internationaal, is gebouwd op hoogwaardige technologie en strenge kwaliteitsnormen. Denim broeken, overhemden en rokken worden geproduceerd in onze fabriek in Esenler, Istanbul, door een team van 25 op 700 m², met een capaciteit van 15.000 stuks per maand.",
         "Wij danken onze klanten voor hun vertrouwen en blijven ons inzetten voor integriteit, hoge normen, superieure producten, concurrerende prijzen en uitstekende klantenservice.",
       ],
       photoAlts: [
@@ -352,7 +350,7 @@ const nl: Dictionary = {
     production: {
       metaTitle: "Productie",
       metaDescription:
-        "Afdelingen voor patroon & sampling, snijden, borduren, naaien, wassen en verpakken in onze jeansfabriek in Istanbul. Capaciteit 10.000 stuks/maand.",
+        "Afdelingen voor patroon & sampling, snijden, borduren, naaien, wassen en verpakken in onze jeansfabriek in Istanbul. Capaciteit 15.000 stuks/maand.",
       title: "Productie",
       text: "Een alles-in-één fabriek in Istanbul met kwaliteitscontrole zonder tolerantie in elke stap.",
     },

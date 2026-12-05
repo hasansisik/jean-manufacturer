@@ -32,7 +32,7 @@ export default async function HeroVideo() {
           </Button>
         </div>
 
-        <dl className="mt-16 grid grid-cols-2 gap-y-8 border-t border-white/20 pt-8 md:mt-20 md:grid-cols-4">
+        <dl className="mt-16 grid grid-cols-2 gap-y-8 border-t border-white/20 pt-8 md:mt-20 md:grid-cols-3">
           {stats.map((s) => (
             <div key={s.key}>
               <dd className="text-2xl font-medium tracking-tight md:text-3xl">

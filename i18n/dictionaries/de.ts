@@ -4,7 +4,7 @@ const de: Dictionary = {
   meta: {
     title: "Private-Label-Jeanshersteller in der Türkei",
     description:
-      "IEC ist ein Private-Label-Jeanshersteller in Istanbul, Türkei. Denim für Herren, Damen und Kinder – Schnitt, Zuschnitt, Nähen, Waschen und Verpacken aus einer Hand. 10.000 Stück/Monat.",
+      "IEC ist ein Private-Label-Jeanshersteller in Istanbul, Türkei. Denim für Herren, Damen und Kinder – Schnitt, Zuschnitt, Nähen, Waschen und Verpacken aus einer Hand. 15.000 Stück/Monat.",
   },
 
   nav: {
@@ -51,7 +51,6 @@ const de: Dictionary = {
     years: "Jahre Erfahrung",
     capacity: "Teile pro Monat",
     area: "Produktionsfläche",
-    washing: "Wasch- & Trocknungsmaschinen",
   },
 
   aboutIntro: {
@@ -175,7 +174,7 @@ const de: Dictionary = {
       },
       {
         title: "Modernste Technologie",
-        text: "30 automatische Spezialmaschinen und 85 automatische Wasch- & Trocknungsmaschinen.",
+        text: "Nähmaschinen neuester Technologie und eine eigene Wäscherei mit Veredelung.",
       },
       {
         title: "Exporterfahrung",
@@ -210,11 +209,11 @@ const de: Dictionary = {
       },
       {
         q: "Wie hoch ist Ihre Produktionskapazität?",
-        a: "Unser Werk in Istanbul produziert auf 600 m² bis zu 10.000 Teile pro Monat, mit 30 automatischen Spezialnähmaschinen und 85 automatischen Wasch- & Trocknungsmaschinen.",
+        a: "Unser Werk in Istanbul produziert auf 700 m² bis zu 15.000 Teile pro Monat, mit Nähmaschinen neuester Technologie.",
       },
       {
         q: "Wie hoch ist die Mindestbestellmenge?",
-        a: "Die MOQ hängt von Stoff, Waschung und Zutaten ab. Senden Sie uns Ihre Modelldetails und Mengen – wir bestätigen sie in Ihrem Angebot.",
+        a: "Bestellungen beginnen ab 100–150 Teilen pro Modell. Die genaue Menge hängt von Stoff, Waschung und Zutaten ab – senden Sie uns Ihre Modelldetails, wir bestätigen sie in Ihrem Angebot.",
       },
       {
         q: "Haben Sie Jeans auf Lager?",
@@ -229,7 +228,7 @@ const de: Dictionary = {
 
   cta: {
     title: "Bereit für Ihre eigene Denim-Linie?",
-    text: "Senden Sie uns Ihre Designs und Mengen – wir melden uns mit einem Angebot.",
+    text: "Senden Sie uns Ihre Designs und Mengen – Bestellungen beginnen ab 100–150 Teilen pro Modell. Wir melden uns mit einem Angebot.",
   },
 
   units: {
@@ -254,13 +253,13 @@ const de: Dictionary = {
       },
       sewing: {
         title: "Näherei",
-        text: "Eine integrierte Nählinie für Denim & Webware mit 30 automatischen Spezialmaschinen.",
-        facts: ["30 Automatikmaschinen", "Denim & Webware", "Inline-QC"],
+        text: "Eine integrierte Nählinie für Denim & Webware mit Maschinen neuester Technologie.",
+        facts: ["Maschinen neuester Technologie", "Denim & Webware", "Inline-QC"],
       },
       washing: {
         title: "Wäscherei & Fashion",
         text: "Unsere Wäscherei verleiht jeder Jeans ihren Charakter – von Rinse bis Heavy Destroy.",
-        facts: ["85 Wasch- & Trocknungsmaschinen", "Stone / Enzyme / Bleach", "Handbearbeitung"],
+        facts: ["Waschentwicklung & Muster", "Stone / Enzyme / Bleach", "Handbearbeitung"],
       },
       packing: {
         title: "Qualitätskontrolle & Verpackung",
@@ -276,11 +275,10 @@ const de: Dictionary = {
     imageAlt: "Einblick in das IEC-Werk in Esenler, Istanbul",
     facts: [
       { label: "Standort", value: "Esenler, Istanbul" },
-      { label: "Produktionsfläche", value: "600 m²" },
-      { label: "Monatskapazität", value: "10.000 Stück" },
+      { label: "Produktionsfläche", value: "700 m²" },
+      { label: "Monatskapazität", value: "15.000 Stück" },
       { label: "Team", value: "25 Mitarbeitende" },
-      { label: "Näherei", value: "30 automatische Spezialmaschinen" },
-      { label: "Wäscherei", value: "85 automatische Wasch- & Trocknungsmaschinen" },
+      { label: "Näherei", value: "Automatikmaschinen neuester Technologie" },
       { label: "Bereich", value: "Integrierte Denim- & Webwarenproduktion" },
     ],
   },
@@ -309,7 +307,7 @@ const de: Dictionary = {
       storyTitle: "Drei Jahrzehnte Denim",
       paragraphs: [
         "Engagement, modernste Technologie und Handwerkskunst – diese drei Begriffe beschreiben IEC. Mit mehr als dreißig Jahren Branchenerfahrung fertigen wir Modebekleidung für mehrere internationale Marken und erweitern unser Sortiment laufend auf Basis von Kundenfeedback und eigener F&E.",
-        "Unser nationaler und internationaler Ruf basiert auf modernster Technologie und strengen Qualitätsstandards. Jeanshosen, -hemden und -röcke werden in unserem Werk in Esenler, Istanbul, von einem 25-köpfigen Team auf 600 m² gefertigt – mit einer Kapazität von 10.000 Teilen pro Monat.",
+        "Unser nationaler und internationaler Ruf basiert auf modernster Technologie und strengen Qualitätsstandards. Jeanshosen, -hemden und -röcke werden in unserem Werk in Esenler, Istanbul, von einem 25-köpfigen Team auf 700 m² gefertigt – mit einer Kapazität von 15.000 Teilen pro Monat.",
         "Wir danken unseren Kunden für ihr Vertrauen und stehen weiterhin für Integrität, hohe Standards, erstklassige Produkte, wettbewerbsfähige Preise und herausragenden Kundenservice.",
       ],
       photoAlts: [
@@ -352,7 +350,7 @@ const de: Dictionary = {
     production: {
       metaTitle: "Produktion",
       metaDescription:
-        "Schnitt & Musterung, Zuschnitt, Stickerei, Näherei, Wäscherei und Verpackung in unserer Jeansfabrik in Istanbul. Kapazität 10.000 Stück/Monat.",
+        "Schnitt & Musterung, Zuschnitt, Stickerei, Näherei, Wäscherei und Verpackung in unserer Jeansfabrik in Istanbul. Kapazität 15.000 Stück/Monat.",
       title: "Produktion",
       text: "Ein Komplettwerk in Istanbul mit Null-Toleranz-Qualitätskontrolle in jedem Schritt.",
     },

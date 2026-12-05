@@ -4,7 +4,7 @@ const az: Dictionary = {
   meta: {
     title: "Türkiyədə özəl brend cins şalvar istehsalçısı",
     description:
-      "IEC İstanbulda (Türkiyə) özəl brend cins şalvar istehsalçısıdır. Kişi, qadın və uşaq denimi — qəlib, biçki, tikiş, yuma və qablaşdırma bir dam altında. Ayda 10.000 ədəd.",
+      "IEC İstanbulda (Türkiyə) özəl brend cins şalvar istehsalçısıdır. Kişi, qadın və uşaq denimi — qəlib, biçki, tikiş, yuma və qablaşdırma bir dam altında. Ayda 15.000 ədəd.",
   },
 
   nav: {
@@ -51,7 +51,6 @@ const az: Dictionary = {
     years: "İllik təcrübə",
     capacity: "Aylıq ədəd",
     area: "İstehsal sahəsi",
-    washing: "Yuma və qurutma maşınları",
   },
 
   aboutIntro: {
@@ -175,7 +174,7 @@ const az: Dictionary = {
       },
       {
         title: "Ən son texnologiya",
-        text: "30 xüsusi avtomatik maşın və 85 avtomatik yuma və qurutma maşını.",
+        text: "Ən son texnologiyalı tikiş maşınları və öz yuma və son emal bölməmiz.",
       },
       {
         title: "İxrac təcrübəsi",
@@ -210,11 +209,11 @@ const az: Dictionary = {
       },
       {
         q: "İstehsal gücünüz nə qədərdir?",
-        a: "İstanbul fabrikimiz 600 m² sahədə, 30 xüsusi avtomatik tikiş maşını və 85 avtomatik yuma və qurutma maşını ilə ayda 10.000 ədədə qədər istehsal edir.",
+        a: "İstanbul fabrikimiz 700 m² sahədə, ən son texnologiyalı tikiş maşınları ilə ayda 15.000 ədədə qədər istehsal edir.",
       },
       {
         q: "Minimum sifariş miqdarı nə qədərdir?",
-        a: "Minimum sifariş seçdiyiniz parça, yuma və furnituradan asılıdır. Model detallarınızı və miqdarları göndərin, qiymət təklifində təsdiqləyək.",
+        a: "Sifarişlər hər model üçün 100–150 ədəddən başlayır. Dəqiq miqdar seçdiyiniz parça, yuma və furnituradan asılıdır — model detallarınızı göndərin, qiymət təklifində təsdiqləyək.",
       },
       {
         q: "Anbarda cins şalvarınız varmı?",
@@ -229,7 +228,7 @@ const az: Dictionary = {
 
   cta: {
     title: "Denim xəttinizi başlatmağa hazırsınız?",
-    text: "Dizaynlarınızı və miqdarları göndərin — qiymət təklifi ilə sizə geri dönək.",
+    text: "Dizaynlarınızı və miqdarları göndərin — sifarişlər hər model üçün 100–150 ədəddən başlayır. Qiymət təklifi ilə sizə geri dönək.",
   },
 
   units: {
@@ -254,13 +253,13 @@ const az: Dictionary = {
       },
       sewing: {
         title: "Tikiş",
-        text: "30 xüsusi avtomatik maşınla təchiz olunmuş inteqrasiya olunmuş denim və toxunma parça tikiş xətti.",
-        facts: ["30 avtomatik maşın", "Denim və toxunma parça", "Xətt üzrə keyfiyyət nəzarəti"],
+        text: "Ən son texnologiyalı maşınlarla təchiz olunmuş inteqrasiya olunmuş denim və toxunma parça tikiş xətti.",
+        facts: ["Ən son texnologiyalı maşınlar", "Denim və toxunma parça", "Xətt üzrə keyfiyyət nəzarəti"],
       },
       washing: {
         title: "Yuma və moda",
         text: "Yuma və moda bölməmiz hər cins şalvara öz xarakterini verir — rinse yumadan güclü köhnəltməyə qədər.",
-        facts: ["85 yuma və qurutma maşını", "Daş / enzim / ağartma", "Əl ilə köhnəltmə"],
+        facts: ["Yuma işlənməsi və nümunə", "Daş / enzim / ağartma", "Əl ilə köhnəltmə"],
       },
       packing: {
         title: "Keyfiyyətə nəzarət və qablaşdırma",
@@ -276,11 +275,10 @@ const az: Dictionary = {
     imageAlt: "IEC-in İstanbul, Esenlerdəki fabrikinin içi",
     facts: [
       { label: "Ünvan", value: "Esenler, İstanbul" },
-      { label: "İstehsal sahəsi", value: "600 m²" },
-      { label: "Aylıq istehsal gücü", value: "10.000 ədəd" },
+      { label: "İstehsal sahəsi", value: "700 m²" },
+      { label: "Aylıq istehsal gücü", value: "15.000 ədəd" },
       { label: "Komanda", value: "25 əməkdaş" },
-      { label: "Tikiş bölməsi", value: "30 xüsusi avtomatik maşın" },
-      { label: "Yuma bölməsi", value: "85 avtomatik yuma və qurutma maşını" },
+      { label: "Tikiş bölməsi", value: "Ən son texnologiyalı avtomatik maşınlar" },
       { label: "Sahə", value: "İnteqrasiya olunmuş denim və toxunma parça istehsalı" },
     ],
   },
@@ -309,7 +307,7 @@ const az: Dictionary = {
       storyTitle: "Otuz illik denim təcrübəsi",
       paragraphs: [
         "Öhdəlik, ən yüksək texnologiya və ustalıq — bu üç söz IEC-i ifadə edir. Sahədə otuz ildən artıq təcrübə ilə bir sıra dünya brendləri üçün moda geyimləri yaradır, müştəri rəyləri və öz Ar-Ge işimiz əsasında daim yeni məhsullar əlavə edirik.",
-        "Ölkə daxilində və dünyada nüfuzumuz yüksək texnologiya və ciddi keyfiyyət nəzarəti standartları üzərində qurulub. Denim şalvarlar, köynəklər və ətəklər İstanbulun Esenler rayonundakı fabrikimizdə 600 m² sahədə 25 nəfərlik komanda tərəfindən ayda 10.000 ədəd gücü ilə istehsal olunur.",
+        "Ölkə daxilində və dünyada nüfuzumuz yüksək texnologiya və ciddi keyfiyyət nəzarəti standartları üzərində qurulub. Denim şalvarlar, köynəklər və ətəklər İstanbulun Esenler rayonundakı fabrikimizdə 700 m² sahədə 25 nəfərlik komanda tərəfindən ayda 15.000 ədəd gücü ilə istehsal olunur.",
         "Müştərilərimizə etimadlarına görə təşəkkür edir, yüksək dürüstlük, yüksək standartlar, üstün məhsullar, rəqabətli qiymətlər və mükəmməl müştəri xidmətinə sadiq qalırıq.",
       ],
       photoAlts: [
@@ -352,7 +350,7 @@ const az: Dictionary = {
     production: {
       metaTitle: "İstehsal",
       metaDescription:
-        "İstanbul cins şalvar fabrikimizdə qəlib və nümunə, biçki, tikmə, tikiş, yuma və qablaşdırma bölmələri. Ayda 10.000 ədəd istehsal gücü.",
+        "İstanbul cins şalvar fabrikimizdə qəlib və nümunə, biçki, tikmə, tikiş, yuma və qablaşdırma bölmələri. Ayda 15.000 ədəd istehsal gücü.",
       title: "İstehsal",
       text: "İstanbulda hər mərhələdə sıfır tolerantlıq keyfiyyət nəzarəti olan tam inteqrasiya olunmuş fabrik.",
     },

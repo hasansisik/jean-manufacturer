@@ -27,7 +27,7 @@ export default function CategoriesView() {
       <PageHeader
         crumbs={[{ label: "Panel", href: "/dashboard" }, { label: "Kategoriler" }]}
         title="Kategoriler"
-        description="Blog kategorileri ve 9 dildeki adları."
+        description="Blog kategorileri ve tüm dillerdeki adları."
         actions={
           <Button asChild>
             <Link href="/dashboard/categories/new">

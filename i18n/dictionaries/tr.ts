@@ -4,7 +4,7 @@ const tr: Dictionary = {
   meta: {
     title: "Türkiye'de Private Label Kot Pantolon Üreticisi",
     description:
-      "IEC, İstanbul'da private label kot pantolon üreticisidir. Erkek, kadın ve çocuk denim — kalıp, kesim, dikim, yıkama ve paketleme tek çatı altında. Aylık 10.000 adet.",
+      "IEC, İstanbul'da private label kot pantolon üreticisidir. Erkek, kadın ve çocuk denim — kalıp, kesim, dikim, yıkama ve paketleme tek çatı altında. Aylık 15.000 adet.",
   },
 
   nav: {
@@ -51,13 +51,12 @@ const tr: Dictionary = {
     years: "Yıllık tecrübe",
     capacity: "Aylık üretim (adet)",
     area: "Üretim alanı",
-    washing: "Yıkama ve kurutma makinesi",
   },
 
   aboutIntro: {
     label: "Hakkımızda",
     title: "Sizin için üretmek istiyoruz.",
-    text: "Kalıp ve numune, kesim, nakış, dikim, yıkama ve paketleme kendi tesisimizde yapılır — ilk eskizden son koliye kadar tek bir iş ortağı.",
+    text: "Kalıp ve numune, kesim, nakış, dikim, yıkama ve paketleme kendi bünyemizde yapılır — ilk eskizden son koliye kadar tek bir iş ortağı.",
   },
 
   productGroups: [
@@ -157,7 +156,7 @@ const tr: Dictionary = {
       },
       {
         title: "Seri üretim",
-        text: "Kesim, dikim, nakış ve yıkama, onaylı numuneye uygun olarak ve hat içi kalite kontrolle kendi tesisimizde yapılır.",
+        text: "Kesim, dikim, nakış ve yıkama, onaylı numuneye uygun olarak ve hat içi kalite kontrolle kendi bünyemizde yapılır.",
       },
       {
         title: "Paketleme ve sevkiyat",
@@ -175,7 +174,7 @@ const tr: Dictionary = {
       },
       {
         title: "En yeni teknoloji",
-        text: "30 özel otomatik makine ve 85 otomatik yıkama ve kurutma makinesi.",
+        text: "Güncel teknolojiye sahip dikiş makineleri ve kendi bünyemizdeki yıkama ve apre birimi.",
       },
       {
         title: "İhracat tecrübesi",
@@ -210,11 +209,11 @@ const tr: Dictionary = {
       },
       {
         q: "Üretim kapasiteniz nedir?",
-        a: "İstanbul tesisimiz 600 m² alanda, 30 özel otomatik dikiş makinesi ve 85 otomatik yıkama ve kurutma makinesiyle ayda 10.000 adede kadar üretim yapar.",
+        a: "İstanbul tesisimiz 700 m² alanda, güncel teknolojiye sahip dikiş makineleriyle ayda 15.000 adede kadar üretim yapar.",
       },
       {
         q: "Minimum sipariş adedi nedir?",
-        a: "Minimum adet seçtiğiniz kumaş, yıkama ve aksesuara göre değişir. Model detaylarınızı ve adetlerinizi gönderin, teklifinizde netleştirelim.",
+        a: "Siparişler model başına 100–150 adetten başlar. Kesin adet seçtiğiniz kumaş, yıkama ve aksesuara göre netleşir — model detaylarınızı gönderin, teklifinizde belirtelim.",
       },
       {
         q: "Stokta kot pantolonunuz var mı?",
@@ -229,12 +228,12 @@ const tr: Dictionary = {
 
   cta: {
     title: "Denim koleksiyonunuzu başlatmaya hazır mısınız?",
-    text: "Tasarımlarınızı ve adetlerinizi gönderin — size teklifle dönelim.",
+    text: "Tasarımlarınızı ve adetlerinizi gönderin — siparişler model başına 100–150 adetten başlar. Size teklifle dönelim.",
   },
 
   units: {
     label: "Birimlerimiz",
-    title: "Her şey kendi tesisimizde",
+    title: "Her şey kendi bünyemizde",
     text: "Entegre bir denim ve dokuma tesisi. Her birim tek bir işe odaklanır, hepsi onaylı numuneye göre çalışır.",
     items: {
       pattern: {
@@ -249,18 +248,18 @@ const tr: Dictionary = {
       },
       embroidery: {
         title: "Nakış",
-        text: "Logolar, arka cep desenleri ve dekoratif dikişler private label koleksiyonunuzu kişiselleştirmek için kendi tesisimizde işlenir.",
+        text: "Logolar, arka cep desenleri ve dekoratif dikişler private label koleksiyonunuzu kişiselleştirmek için kendi bünyemizde işlenir.",
         facts: ["Logo nakışı", "Cep desenleri", "Arma uygulama"],
       },
       sewing: {
         title: "Dikim",
-        text: "30 özel otomatik makineyle donatılmış entegre denim ve dokuma dikim hattı.",
-        facts: ["30 otomatik makine", "Denim ve dokuma", "Hat içi kalite kontrol"],
+        text: "Güncel teknolojiye sahip makinelerle donatılmış entegre denim ve dokuma dikim hattı.",
+        facts: ["Güncel teknoloji makineler", "Denim ve dokuma", "Hat içi kalite kontrol"],
       },
       washing: {
         title: "Yıkama ve fashion",
         text: "Yıkama ve fashion birimimiz her kot pantolona karakterini verir — rinse'ten ağır tahribata kadar.",
-        facts: ["85 yıkama ve kurutma makinesi", "Taş / enzim / ağartma", "El tahribatı"],
+        facts: ["Yıkama geliştirme ve numune", "Taş / enzim / ağartma", "El tahribatı"],
       },
       packing: {
         title: "Kalite kontrol ve paketleme",
@@ -276,11 +275,10 @@ const tr: Dictionary = {
     imageAlt: "IEC'nin İstanbul Esenler'deki fabrikasından bir görünüm",
     facts: [
       { label: "Konum", value: "Esenler, İstanbul" },
-      { label: "Üretim alanı", value: "600 m²" },
-      { label: "Aylık kapasite", value: "10.000 adet" },
+      { label: "Üretim alanı", value: "700 m²" },
+      { label: "Aylık kapasite", value: "15.000 adet" },
       { label: "Ekip", value: "25 çalışan" },
-      { label: "Dikim birimi", value: "30 özel otomatik makine" },
-      { label: "Yıkama birimi", value: "85 otomatik yıkama ve kurutma makinesi" },
+      { label: "Dikim birimi", value: "Güncel teknoloji otomatik makineler" },
       { label: "Alan", value: "Entegre denim ve dokuma üretimi" },
     ],
   },
@@ -309,7 +307,7 @@ const tr: Dictionary = {
       storyTitle: "Otuz yıllık denim tecrübesi",
       paragraphs: [
         "Bağlılık, en ileri teknoloji ve ustalık — bu üç kelime IEC'yi anlatır. Sektörde otuz yılı aşkın tecrübemizle birçok dünya markası için moda ürünleri üretiyor, müşteri geri bildirimleri ve kendi Ar-Ge çalışmalarımızla ürün yelpazemizi sürekli genişletiyoruz.",
-        "Yurt içinde ve yurt dışındaki itibarımız, yüksek teknoloji ve sıkı kalite kontrol standartları üzerine kuruludur. Denim pantolon, gömlek ve etekler Esenler, İstanbul'daki tesisimizde 600 m² alanda 25 kişilik ekibimizle, aylık 10.000 adet kapasiteyle üretilmektedir.",
+        "Yurt içinde ve yurt dışındaki itibarımız, yüksek teknoloji ve sıkı kalite kontrol standartları üzerine kuruludur. Denim pantolon, gömlek ve etekler Esenler, İstanbul'daki tesisimizde 700 m² alanda 25 kişilik ekibimizle, aylık 15.000 adet kapasiteyle üretilmektedir.",
         "Bize duydukları güven için müşterilerimize teşekkür eder; dürüstlük, yüksek standartlar, üstün ürünler, rekabetçi fiyatlar ve mükemmel müşteri hizmetine olan bağlılığımızı sürdürürüz.",
       ],
       photoAlts: [
@@ -352,7 +350,7 @@ const tr: Dictionary = {
     production: {
       metaTitle: "Üretim",
       metaDescription:
-        "İstanbul'daki kot pantolon fabrikamızda kalıp ve numune, kesim, nakış, dikim, yıkama ve paketleme birimleri. Aylık 10.000 adet kapasite.",
+        "İstanbul'daki kot pantolon fabrikamızda kalıp ve numune, kesim, nakış, dikim, yıkama ve paketleme birimleri. Aylık 15.000 adet kapasite.",
       title: "Üretim",
       text: "İstanbul'da her adımda sıfır tolerans kalite kontrol uygulayan entegre bir tesis.",
     },

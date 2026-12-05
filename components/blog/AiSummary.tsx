@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect } from "react";
-import { Sparkles } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
 import { aiSummaryActions, recordSummary, selectSummaryCount } from "@/lib/store/slices/aiSummarySlice";
 
@@ -56,10 +55,7 @@ export default function AiSummary({ slug, url, excerpt, initialCount, t }: Props
       <p className="mt-3 text-lg leading-relaxed text-ink">{excerpt}</p>
 
       <div className="mt-6 border-t border-line pt-6">
-        <p className="flex items-center gap-2 text-sm font-medium text-ink">
-          <Sparkles className="size-4" aria-hidden />
-          {t.summaryTitle}
-        </p>
+        <p className="text-sm font-medium text-ink">{t.summaryTitle}</p>
         <p className="mt-1 text-sm text-muted">{t.summaryText}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {PLATFORMS.map((p) => (

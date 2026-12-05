@@ -4,7 +4,7 @@ const es: Dictionary = {
   meta: {
     title: "Fabricante de jeans de marca blanca en Turquía",
     description:
-      "IEC es un fabricante de jeans de marca blanca en Estambul, Turquía. Denim para hombre, mujer y niño: patronaje, corte, confección, lavado y embalaje bajo un mismo techo. 10.000 uds./mes.",
+      "IEC es un fabricante de jeans de marca blanca en Estambul, Turquía. Denim para hombre, mujer y niño: patronaje, corte, confección, lavado y embalaje bajo un mismo techo. 15.000 uds./mes.",
   },
 
   nav: {
@@ -51,7 +51,6 @@ const es: Dictionary = {
     years: "Años de experiencia",
     capacity: "Unidades al mes",
     area: "Superficie de producción",
-    washing: "Máquinas de lavado y secado",
   },
 
   aboutIntro: {
@@ -175,7 +174,7 @@ const es: Dictionary = {
       },
       {
         title: "Última tecnología",
-        text: "30 máquinas automáticas especiales y 85 máquinas automáticas de lavado y secado.",
+        text: "Máquinas de coser de última tecnología y una unidad propia de lavado y acabado.",
       },
       {
         title: "Experiencia en exportación",
@@ -210,11 +209,11 @@ const es: Dictionary = {
       },
       {
         q: "¿Cuál es su capacidad de producción?",
-        a: "Nuestra planta de Estambul produce hasta 10.000 unidades al mes en 600 m², con 30 máquinas de coser automáticas especiales y 85 máquinas automáticas de lavado y secado.",
+        a: "Nuestra planta de Estambul produce hasta 15.000 unidades al mes en 700 m², con máquinas de coser de última tecnología.",
       },
       {
         q: "¿Cuál es el pedido mínimo?",
-        a: "El pedido mínimo depende del tejido, el lavado y las fornituras elegidas. Envíenos los detalles de sus modelos y cantidades y lo confirmaremos en su presupuesto.",
+        a: "Los pedidos empiezan desde 100–150 unidades por modelo. La cantidad exacta depende del tejido, el lavado y las fornituras elegidas: envíenos los detalles de sus modelos y la confirmaremos en su presupuesto.",
       },
       {
         q: "¿Tienen jeans en stock?",
@@ -229,7 +228,7 @@ const es: Dictionary = {
 
   cta: {
     title: "¿Listo para lanzar su línea de denim?",
-    text: "Envíenos sus diseños y cantidades y le responderemos con un presupuesto.",
+    text: "Envíenos sus diseños y cantidades: los pedidos empiezan desde 100–150 unidades por modelo. Le responderemos con un presupuesto.",
   },
 
   units: {
@@ -254,13 +253,13 @@ const es: Dictionary = {
       },
       sewing: {
         title: "Confección",
-        text: "Una línea de confección integrada de denim y tejido plano equipada con 30 máquinas automáticas especiales.",
-        facts: ["30 máquinas automáticas", "Denim y tejido plano", "Control de calidad en línea"],
+        text: "Una línea de confección integrada de denim y tejido plano equipada con máquinas de última tecnología.",
+        facts: ["Máquinas de última tecnología", "Denim y tejido plano", "Control de calidad en línea"],
       },
       washing: {
         title: "Lavado y moda",
         text: "Nuestra unidad de lavado y moda da carácter a cada jean, desde el rinse hasta el destroy intenso.",
-        facts: ["85 máquinas de lavado y secado", "Stone / enzimático / blanqueado", "Desgaste a mano"],
+        facts: ["Desarrollo de lavados", "Stone / enzimático / blanqueado", "Desgaste a mano"],
       },
       packing: {
         title: "Control de calidad y embalaje",
@@ -276,11 +275,10 @@ const es: Dictionary = {
     imageAlt: "Interior de la fábrica de IEC en Esenler, Estambul",
     facts: [
       { label: "Ubicación", value: "Esenler, Estambul" },
-      { label: "Superficie de producción", value: "600 m²" },
-      { label: "Capacidad mensual", value: "10.000 uds." },
+      { label: "Superficie de producción", value: "700 m²" },
+      { label: "Capacidad mensual", value: "15.000 uds." },
       { label: "Equipo", value: "25 empleados" },
-      { label: "Unidad de confección", value: "30 máquinas automáticas especiales" },
-      { label: "Unidad de lavado", value: "85 máquinas automáticas de lavado y secado" },
+      { label: "Unidad de confección", value: "Máquinas automáticas de última tecnología" },
       { label: "Sector", value: "Producción integrada de denim y tejido plano" },
     ],
   },
@@ -309,7 +307,7 @@ const es: Dictionary = {
       storyTitle: "Tres décadas de denim",
       paragraphs: [
         "Compromiso, la más alta tecnología y artesanía: estas tres palabras definen a IEC. Con más de treinta años en el sector, creamos prendas de moda para varias marcas internacionales e incorporamos continuamente nuevos productos basados en las sugerencias de los clientes y en nuestra propia I+D.",
-        "Nuestra reputación, nacional e internacional, se basa en la alta tecnología y en estrictos estándares de control de calidad. Pantalones, camisas y faldas vaqueras se producen en nuestra planta de Esenler, Estambul, con un equipo de 25 personas en 600 m² y una capacidad de 10.000 unidades al mes.",
+        "Nuestra reputación, nacional e internacional, se basa en la alta tecnología y en estrictos estándares de control de calidad. Pantalones, camisas y faldas vaqueras se producen en nuestra planta de Esenler, Estambul, con un equipo de 25 personas en 700 m² y una capacidad de 15.000 unidades al mes.",
         "Agradecemos a nuestros clientes su confianza y mantenemos nuestro compromiso con la integridad, los altos estándares, productos superiores, precios competitivos y un servicio al cliente excepcional.",
       ],
       photoAlts: [
@@ -352,7 +350,7 @@ const es: Dictionary = {
     production: {
       metaTitle: "Producción",
       metaDescription:
-        "Unidades de patronaje y muestras, corte, bordado, confección, lavado y embalaje en nuestra fábrica de jeans en Estambul. Capacidad de 10.000 uds./mes.",
+        "Unidades de patronaje y muestras, corte, bordado, confección, lavado y embalaje en nuestra fábrica de jeans en Estambul. Capacidad de 15.000 uds./mes.",
       title: "Producción",
       text: "Una planta integral en Estambul con control de calidad de tolerancia cero en cada etapa.",
     },
