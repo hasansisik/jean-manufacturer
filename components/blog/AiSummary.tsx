@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
+import { trackConversion } from "@/lib/analytics";
 import { aiSummaryActions, recordSummary, selectSummaryCount } from "@/lib/store/slices/aiSummarySlice";
 
 /** AI assistants that accept a prompt in the URL. */
@@ -47,6 +48,7 @@ export default function AiSummary({ slug, url, excerpt, initialCount, t }: Props
     // Open synchronously in the click handler so pop-up blockers allow it
     window.open(platform.url(prompt), "_blank", "noopener,noreferrer");
     dispatch(recordSummary(slug));
+    trackConversion("ai_summary", platform.name);
   };
 
   return (
@@ -62,6 +64,7 @@ export default function AiSummary({ slug, url, excerpt, initialCount, t }: Props
             <button
               key={p.name}
               type="button"
+              data-track-ignore
               onClick={() => open(p)}
               className="inline-flex h-10 items-center gap-2 border border-ink/15 bg-white px-4 text-sm transition-colors hover:border-ink"
             >

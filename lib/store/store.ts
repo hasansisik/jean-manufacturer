@@ -9,6 +9,7 @@ import blogEditorSlice from "@/lib/store/slices/blogEditorSlice";
 import categoriesSlice from "@/lib/store/slices/categoriesSlice";
 import categoryEditorSlice from "@/lib/store/slices/categoryEditorSlice";
 import messagesSlice from "@/lib/store/slices/messagesSlice";
+import analyticsSlice from "@/lib/store/slices/analyticsSlice";
 
 /**
  * All client state lives here and changes only through actions + reducers.
@@ -26,6 +27,7 @@ const slices = combineSlices(
   categoriesSlice,
   categoryEditorSlice,
   messagesSlice,
+  analyticsSlice,
 );
 
 export type RootState = ReturnType<typeof slices>;

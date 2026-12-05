@@ -25,6 +25,18 @@ import {
   type Translation,
 } from "@/lib/admin";
 import { BLOG_TAG } from "@/lib/blog";
+import type {
+  ActorList,
+  ActorsQuery,
+  AnalyticsOverview,
+  DateRangeQuery,
+  EventFilters,
+  EventList,
+  Realtime,
+  VisitorFilters,
+  VisitorList,
+  VisitorTimeline,
+} from "@/lib/analytics-types";
 
 export type ActionResult<T = undefined> = { ok: true; data: T; message?: string } | { ok: false; error: string };
 
@@ -210,3 +222,72 @@ export async function deleteMessage(id: string) {
     return ok(id, res.message);
   });
 }
+
+/* ---------------------------- Analytics ---------------------------- */
+
+const qs = (params: Record<string, string | number | undefined>) =>
+  new URLSearchParams(
+    Object.entries(params)
+      .filter(([, v]) => v !== undefined && v !== "")
+      .map(([k, v]) => [k, String(v)]),
+  ).toString();
+
+const rangeParams = (r: DateRangeQuery) => (r.startDate ? { startDate: r.startDate, endDate: r.endDate } : { preset: r.preset });
+
+export const getAnalyticsOverview = async (range: DateRangeQuery) =>
+  run(async () => {
+    const { success: _, ...data } = await adminFetch<AnalyticsOverview & { success: boolean }>(`/analytics/overview?${qs(rangeParams(range))}`);
+    return ok(data as AnalyticsOverview);
+  });
+
+export const getAnalyticsRealtime = async () =>
+  run(async () => {
+    const { onlineCount, activeVisitors, recentEvents } = await adminFetch<Realtime>("/analytics/realtime");
+    return ok({ onlineCount, activeVisitors, recentEvents });
+  });
+
+export const getAnalyticsVisitors = async (range: DateRangeQuery, f: VisitorFilters) =>
+  run(async () => {
+    const { total, page, limit, visitors } = await adminFetch<VisitorList>(
+      `/analytics/visitors?${qs({ ...rangeParams(range), type: f.type, page: f.page, search: f.search, category: f.category, limit: 25 })}`,
+    );
+    return ok({ total, page, limit, visitors });
+  });
+
+export const getAnalyticsEvents = async (range: DateRangeQuery, f: EventFilters) =>
+  run(async () => {
+    const { total, page, limit, events } = await adminFetch<EventList>(
+      `/analytics/events?${qs({ ...rangeParams(range), kind: f.kind, page: f.page, search: f.search, limit: 25 })}`,
+    );
+    return ok({ total, page, limit, events });
+  });
+
+export const getVisitorTimeline = async (visitorId: string) =>
+  run(async () => {
+    const { visitor, events } = await adminFetch<VisitorTimeline>(`/analytics/visitors/${encodeURIComponent(visitorId)}/timeline`);
+    return ok({ visitor, events });
+  });
+
+export const getAnalyticsActors = async (range: DateRangeQuery, q: ActorsQuery) =>
+  run(async () => {
+    const params =
+      q.kind === "page"
+        ? { kind: "page", page: q.page }
+        : q.kind === "button"
+          ? { kind: "button", page: q.page, buttonText: q.buttonText }
+          : { kind: "conversion", key: q.key };
+    const { totalPeople, totalEvents, actors } = await adminFetch<ActorList>(`/analytics/events/actors?${qs({ ...rangeParams(range), ...params })}`);
+    return ok({ totalPeople, totalEvents, actors });
+  });
+
+export const setAnalyticsTracking = async (enabled: boolean) =>
+  run(async () => {
+    const { trackingEnabled } = await adminFetch<{ trackingEnabled: boolean }>("/analytics/toggle-tracking", { method: "POST", body: { enabled } });
+    return ok(trackingEnabled, trackingEnabled ? "Takip açıldı." : "Takip durduruldu.");
+  });
+
+export const clearAnalytics = async () =>
+  run(async () => {
+    await adminFetch("/analytics/clear-data", { method: "DELETE" });
+    return ok(null, "Analitik verileri silindi.");
+  });

@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 import { submitContact as submitContactAction, type ContactInput } from "@/app/[lang]/contact/actions";
 import type { RequestStatus } from "@/lib/admin-types";
 import { callAction, createAppAsyncThunk } from "@/lib/store/thunk";
+import { trackConversion } from "@/lib/analytics";
 
 /** Public quote request form. */
 type ContactState = { status: RequestStatus };
@@ -10,7 +11,11 @@ const initialState: ContactState = { status: "idle" };
 
 export const submitContact = createAppAsyncThunk(
   "contact/submit",
-  async (input: ContactInput, { rejectWithValue }) => callAction(submitContactAction(input), rejectWithValue),
+  async (input: ContactInput, { rejectWithValue }) => {
+    const result = await callAction(submitContactAction(input), rejectWithValue);
+    trackConversion("contact_submit", input.product || undefined);
+    return result;
+  },
   { condition: (_, { getState }) => getState().contact.status !== "loading" },
 );
 

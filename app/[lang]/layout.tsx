@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import "../globals.css";
@@ -10,6 +11,7 @@ import { locales, localeTags } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { SITE_URL, alternates } from "@/lib/seo";
 import SiteSchema from "@/components/seo/SiteSchema";
+import AnalyticsTracker from "@/components/analytics/AnalyticsTracker";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -62,6 +64,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <main className="flex-1">{children}</main>
           <Footer />
           <MobileActionBar />
+          {/* Reads the pathname, so it must not block the static shell */}
+          <Suspense fallback={null}>
+            <AnalyticsTracker />
+          </Suspense>
         </StoreProvider>
       </body>
     </html>
