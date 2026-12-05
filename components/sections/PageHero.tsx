@@ -8,7 +8,7 @@ type Props = {
 };
 
 /** Dark banner at the top of every inner page. */
-export default function PageHero({ title, text, image = "/images/hero-poster.jpg" }: Props) {
+export default function PageHero({ title, text, image = "/images/heroes/production.jpg" }: Props) {
   return (
     <section className="relative isolate overflow-hidden bg-ink pb-20 pt-40 text-white md:pb-28 md:pt-48">
       <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover opacity-40" />

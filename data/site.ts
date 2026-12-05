@@ -39,8 +39,9 @@ export const navigation: { key: NavKey; href: string }[] = [
 ];
 
 export const hero = {
-  video: "/videos/denim-hero.mp4",
-  poster: "/images/hero-poster.jpg",
+  /** Played one after another, then from the start again. */
+  videos: ["/videos/hero-1.mp4", "/videos/hero-2.mp4", "/videos/hero-3.mp4"],
+  poster: "/images/heroes/production.jpg",
 };
 
 /** Numbers are formatted per locale at render time (10,000 / 10.000 / 10 000). */
@@ -53,13 +54,18 @@ export const stats: { key: keyof Dictionary["stats"]; value: number; suffix?: st
 export type CollectionKey = keyof Dictionary["collections"]["items"];
 
 export const collectionImages: { key: CollectionKey; image: string }[] = [
-  { key: "skinny", image: "/images/gallery/7.jpeg" },
-  { key: "ripped", image: "/images/gallery/2.jpeg" },
+  // Product photos from emolos.com (current range)
+  { key: "skinny", image: "/images/collections/skinny.jpg" },
+  { key: "slim", image: "/images/collections/slim.jpg" },
+  { key: "ripped", image: "/images/collections/ripped.jpg" },
+  { key: "cargo", image: "/images/collections/cargo.jpg" },
+  { key: "black", image: "/images/collections/black.jpg" },
+  { key: "light", image: "/images/collections/light.jpg" },
+  { key: "jacket", image: "/images/collections/jacket.jpg" },
+  { key: "shorts", image: "/images/collections/shorts.jpg" },
+  // No equivalent on emolos.com yet: factory photos stay
   { key: "vintage", image: "/images/gallery/9.jpeg" },
-  { key: "black", image: "/images/gallery/10.jpeg" },
-  { key: "light", image: "/images/gallery/11.jpeg" },
   { key: "fashion", image: "/images/gallery/4.jpeg" },
-  { key: "shorts", image: "/images/gallery/13.jpeg" },
   { key: "more", image: "/images/gallery/15.jpeg" },
 ];
 
@@ -74,4 +80,5 @@ export const productionUnitKeys: (keyof Dictionary["units"]["items"])[] = [
 
 export const companyPhotos = ["/images/company/2.jpg", "/images/company/3.jpg", "/images/company/1.jpg"];
 
-export const gallery = [1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 16, 17].map((n) => `/images/gallery/${n}.jpeg`);
+// "Son ürettiklerimiz": current product photos from emolos.com
+export const gallery = [...Array.from({ length: 11 }, (_, i) => `/images/lookbook/${i + 1}.jpg`), "/images/lookbook/12-slim.jpg"];

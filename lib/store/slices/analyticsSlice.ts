@@ -27,6 +27,8 @@ const remote = <T,>(): Remote<T> => ({ data: null, status: "idle", error: null, 
 type AnalyticsState = {
   range: DateRangeQuery;
   overview: Remote<AnalyticsOverview>;
+  /** Fixed last-7-days summary for the dashboard home. */
+  summary: Remote<AnalyticsOverview>;
   realtime: Remote<Realtime>;
   visitorFilters: VisitorFilters;
   visitors: Remote<VisitorList>;
@@ -42,6 +44,7 @@ type AnalyticsState = {
 const initialState: AnalyticsState = {
   range: { preset: "30d" },
   overview: remote(),
+  summary: remote(),
   realtime: remote(),
   visitorFilters: { type: "human", page: 1, search: "", category: "" },
   visitors: remote(),
@@ -72,6 +75,15 @@ export const fetchOverview = createAppAsyncThunk(
       return shouldLoad(s.overview, rangeKey(s.range), arg?.force);
     },
   },
+);
+
+const SUMMARY_RANGE: DateRangeQuery = { preset: "7d" };
+
+/** Loaded each time the dashboard home opens; never twice in parallel. */
+export const fetchSummary = createAppAsyncThunk(
+  "analytics/summary",
+  async (_: void, { rejectWithValue }) => callAction(api.getAnalyticsOverview(SUMMARY_RANGE), rejectWithValue),
+  { condition: (_, { getState }) => getState().analytics.summary.status !== "loading" },
 );
 
 export const fetchRealtime = createAppAsyncThunk(
@@ -187,6 +199,19 @@ const analyticsSlice = createSlice({
         state.overview.error = action.payload ?? "Analitik verileri alınamadı.";
       })
 
+      .addCase(fetchSummary.pending, (state) => {
+        state.summary.status = "loading";
+        state.summary.error = null;
+      })
+      .addCase(fetchSummary.fulfilled, (state, action) => {
+        state.summary.status = "succeeded";
+        state.summary.data = action.payload.data;
+      })
+      .addCase(fetchSummary.rejected, (state, action) => {
+        state.summary.status = "failed";
+        state.summary.error = action.payload ?? "Analitik özeti alınamadı.";
+      })
+
       .addCase(fetchRealtime.pending, (state) => {
         state.realtime.status = "loading";
       })
@@ -277,6 +302,7 @@ const analyticsSlice = createSlice({
   selectors: {
     selectRange: (s) => s.range,
     selectOverview: (s) => s.overview,
+    selectSummary: (s) => s.summary,
     selectRealtime: (s) => s.realtime,
     selectVisitorFilters: (s) => s.visitorFilters,
     selectVisitors: (s) => s.visitors,
@@ -294,6 +320,7 @@ export const analyticsActions = analyticsSlice.actions;
 export const {
   selectRange,
   selectOverview,
+  selectSummary,
   selectRealtime,
   selectVisitorFilters,
   selectVisitors,

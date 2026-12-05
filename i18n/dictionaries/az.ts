@@ -123,6 +123,21 @@ const az: Dictionary = {
         text: "Yüngül sürtülməli səma mavisi və ağardılmış tonlar — yayın satış lideri.",
         specs: ["Ağartma", "Enzim", "Yumşaq toxunuş"],
       },
+      slim: {
+        title: "Slim fit",
+        text: "Aşağıya doğru daralan, səliqəli slim fit kəsim — tünd və orta yumalarda hər mövsümün ən çox satılanı.",
+        specs: ["Elastik denim", "Daralan balaq", "5 cib"],
+      },
+      cargo: {
+        title: "Kargo cins",
+        text: "Yan kargo cibli, rahat düz balaqlı denim — küçə modasının sevimlisi.",
+        specs: ["Kargo cib", "Rahat kəsim", "Daş yuma"],
+      },
+      jacket: {
+        title: "Denim gödəkcə",
+        text: "Klassik və köhnəlmiş effektli jakkard denim gödəkcələr, cins kolleksiyanıza uyğun istehsal olunur.",
+        specs: ["Jakkard denim", "Köhnəlmiş effekt", "Trucker kəsim"],
+      },
       fashion: {
         title: "Moda detalları",
         text: "Xəttinizi fərqləndirmək üçün yan zolaqlar, lentlər, zəncirbəndlər və tikmələr.",

@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/collections",
     title: t.pages.collections.metaTitle,
     description: t.pages.collections.metaDescription,
-    image: "/images/gallery/12.jpeg",
+    image: "/images/heroes/collections.jpg",
   });
 }
 
@@ -30,10 +30,10 @@ export default async function CollectionsPage() {
         title={t.pages.collections.metaTitle}
         description={t.pages.collections.metaDescription}
         type="CollectionPage"
-        image={"/images/gallery/12.jpeg"}
+        image={"/images/heroes/collections.jpg"}
         crumbs={[{ name: t.nav.collections, path: "/collections" }]}
       />
-      <PageHero title={p.title} text={p.text} image="/images/gallery/12.jpeg" />
+      <PageHero title={p.title} text={p.text} image="/images/heroes/collections.jpg" />
 
       <div className="border-b border-line">
         <Container>

@@ -123,6 +123,21 @@ const fr: Dictionary = {
         text: "Tons bleu ciel et blanchis avec une abrasion subtile — un best-seller de l’été.",
         specs: ["Bleach", "Enzyme", "Toucher doux"],
       },
+      slim: {
+        title: "Slim fit",
+        text: "Jean slim net à jambe fuselée — un best-seller toutes saisons en délavages foncés et moyens.",
+        specs: ["Denim stretch", "Jambe fuselée", "5 poches"],
+      },
+      cargo: {
+        title: "Jean cargo",
+        text: "Denim à poches cargo latérales et jambe droite décontractée, un incontournable du streetwear.",
+        specs: ["Poches cargo", "Coupe décontractée", "Délavage stone"],
+      },
+      jacket: {
+        title: "Vestes en jean",
+        text: "Vestes en denim classiques et jacquard destroy, assorties à votre ligne de jeans.",
+        specs: ["Denim jacquard", "Destroy", "Coupe trucker"],
+      },
       fashion: {
         title: "Détails mode",
         text: "Bandes latérales, galons, zips et broderies pour démarquer votre collection.",

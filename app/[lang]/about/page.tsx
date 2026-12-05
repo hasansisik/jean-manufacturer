@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/about",
     title: t.pages.about.metaTitle,
     description: t.pages.about.metaDescription,
-    image: "/images/company/2.jpg",
+    image: "/images/heroes/about.jpg",
   });
 }
 
@@ -33,10 +33,10 @@ export default async function AboutPage() {
         title={t.pages.about.metaTitle}
         description={t.pages.about.metaDescription}
         type="AboutPage"
-        image={"/images/company/2.jpg"}
+        image={"/images/heroes/about.jpg"}
         crumbs={[{ name: t.nav.about, path: "/about" }]}
       />
-      <PageHero title={p.title} text={t.company.motto} image="/images/company/2.jpg" />
+      <PageHero title={p.title} text={t.company.motto} image="/images/heroes/about.jpg" />
       <StatsBar />
 
       <Section>

@@ -43,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       siteName: company.name,
       locale: localeTags[locale],
-      images: ["/images/hero-poster.jpg"],
+      images: ["/images/heroes/production.jpg"],
     },
   };
 }

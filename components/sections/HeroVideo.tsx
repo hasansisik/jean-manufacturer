@@ -11,7 +11,7 @@ export default async function HeroVideo() {
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink text-white">
       <VideoBackground
-        src={hero.video}
+        sources={hero.videos}
         poster={hero.poster}
         pauseLabel={t.common.pauseVideo}
         playLabel={t.common.playVideo}

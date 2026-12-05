@@ -126,6 +126,21 @@ const en = {
         text: "Sky-blue and bleached tones with subtle abrasion — a summer best-seller.",
         specs: ["Bleach", "Enzyme", "Soft hand-feel"],
       },
+      slim: {
+        title: "Slim fit",
+        text: "Clean slim-fit jeans with a tapered leg — an all-season best seller in dark and mid washes.",
+        specs: ["Stretch denim", "Tapered leg", "5-pocket"],
+      },
+      cargo: {
+        title: "Cargo jeans",
+        text: "Denim with side cargo pockets and a relaxed straight leg, a streetwear favourite.",
+        specs: ["Cargo pockets", "Relaxed fit", "Stone wash"],
+      },
+      jacket: {
+        title: "Denim jackets",
+        text: "Classic and distressed jacquard denim jackets, made to match your jeans line.",
+        specs: ["Jacquard denim", "Distressed", "Trucker cut"],
+      },
       fashion: {
         title: "Fashion details",
         text: "Side stripes, tapes, zips and embroidery to make your line stand out.",

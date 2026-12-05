@@ -5,7 +5,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/admin
 const nf = new Intl.NumberFormat("tr-TR");
 
 /** % change against the previous period of the same length. */
-function Delta({ now, before, inverse = false, suffix = "%" }: { now: number; before: number; inverse?: boolean; suffix?: string }) {
+export function Delta({ now, before, inverse = false, suffix = "%" }: { now: number; before: number; inverse?: boolean; suffix?: string }) {
   if (!before && !now) return <span className="text-xs text-muted-foreground">—</span>;
   // Nothing to compare with in the previous period
   if (!before) return <span className="text-xs font-medium text-muted-foreground">yeni</span>;

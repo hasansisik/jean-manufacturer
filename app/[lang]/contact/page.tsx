@@ -31,7 +31,7 @@ export default async function ContactPage() {
         type="ContactPage"
         crumbs={[{ name: t.nav.contact, path: "/contact" }]}
       />
-      <PageHero title={p.title} text={p.text} />
+      <PageHero title={p.title} text={p.text} image="/images/heroes/contact.jpg" />
 
       <Section>
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-8">

@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/private-label",
     title: t.pages.privateLabel.metaTitle,
     description: t.pages.privateLabel.metaDescription,
-    image: "/images/gallery/6.jpeg",
+    image: "/images/heroes/private-label.jpg",
   });
 }
 
@@ -31,11 +31,11 @@ export default async function PrivateLabelPage() {
         path="/private-label"
         title={t.pages.privateLabel.metaTitle}
         description={t.pages.privateLabel.metaDescription}
-        image={"/images/gallery/6.jpeg"}
+        image={"/images/heroes/private-label.jpg"}
         crumbs={[{ name: t.nav.privateLabel, path: "/private-label" }]}
         faqs={t.faq.items}
       />
-      <PageHero title={p.title} text={p.text} image="/images/gallery/6.jpeg" />
+      <PageHero title={p.title} text={p.text} image="/images/heroes/private-label.jpg" />
 
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">

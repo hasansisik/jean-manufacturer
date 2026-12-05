@@ -123,6 +123,21 @@ const es: Dictionary = {
         text: "Tonos azul cielo y blanqueados con abrasión sutil: un éxito de ventas en verano.",
         specs: ["Blanqueado", "Enzimático", "Tacto suave"],
       },
+      slim: {
+        title: "Slim fit",
+        text: "Vaqueros slim de línea limpia con pierna estrecha: un superventas de todas las temporadas en lavados oscuros y medios.",
+        specs: ["Denim elástico", "Pierna estrecha", "5 bolsillos"],
+      },
+      cargo: {
+        title: "Vaqueros cargo",
+        text: "Denim con bolsillos cargo laterales y pierna recta holgada, un favorito del streetwear.",
+        specs: ["Bolsillos cargo", "Corte holgado", "Lavado a la piedra"],
+      },
+      jacket: {
+        title: "Chaquetas vaqueras",
+        text: "Chaquetas vaqueras clásicas y de jacquard desgastado, a juego con su línea de vaqueros.",
+        specs: ["Denim jacquard", "Desgastado", "Corte trucker"],
+      },
       fashion: {
         title: "Detalles de moda",
         text: "Franjas laterales, cintas, cremalleras y bordados para que su línea destaque.",

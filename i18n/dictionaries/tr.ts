@@ -123,6 +123,21 @@ const tr: Dictionary = {
         text: "Hafif aşındırmalı açık mavi ve ağartılmış tonlar — yaz sezonunun çok satanı.",
         specs: ["Ağartma", "Enzim", "Yumuşak tuşe"],
       },
+      slim: {
+        title: "Slim fit",
+        text: "Daralan paçalı, temiz slim fit kesim — koyu ve orta yıkamalarda her sezonun çok satanı.",
+        specs: ["Likralı denim", "Daralan paça", "5 cep"],
+      },
+      cargo: {
+        title: "Kargo jean",
+        text: "Yan kargo cepli, rahat düz paçalı denim — sokak modasının favorisi.",
+        specs: ["Kargo cep", "Rahat kesim", "Taş yıkama"],
+      },
+      jacket: {
+        title: "Denim ceket",
+        text: "Klasik ve tahribatlı jakarlı denim ceketler, jean koleksiyonunuzla uyumlu üretilir.",
+        specs: ["Jakarlı denim", "Tahribatlı", "Trucker kesim"],
+      },
       fashion: {
         title: "Moda detayları",
         text: "Yan şerit, bant, fermuar ve nakışlarla koleksiyonunuzu öne çıkarın.",

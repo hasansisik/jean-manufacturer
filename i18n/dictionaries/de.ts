@@ -123,6 +123,21 @@ const de: Dictionary = {
         text: "Himmelblaue und gebleichte Töne mit dezentem Abrieb – ein Sommer-Bestseller.",
         specs: ["Bleach", "Enzyme", "Weicher Griff"],
       },
+      slim: {
+        title: "Slim Fit",
+        text: "Klare Slim-Fit-Jeans mit schmal zulaufendem Bein — ein Ganzjahres-Bestseller in dunklen und mittleren Waschungen.",
+        specs: ["Stretch-Denim", "Schmal zulaufend", "5-Pocket"],
+      },
+      cargo: {
+        title: "Cargo-Jeans",
+        text: "Denim mit seitlichen Cargotaschen und lockerem geradem Bein, ein Streetwear-Favorit.",
+        specs: ["Cargotaschen", "Lockere Passform", "Stone Wash"],
+      },
+      jacket: {
+        title: "Jeansjacken",
+        text: "Klassische und Destroyed-Jacquard-Jeansjacken, passend zu Ihrer Jeanslinie.",
+        specs: ["Jacquard-Denim", "Destroyed", "Trucker-Schnitt"],
+      },
       fashion: {
         title: "Fashion-Details",
         text: "Seitenstreifen, Tapes, Reißverschlüsse und Stickereien, die Ihre Linie hervorheben.",

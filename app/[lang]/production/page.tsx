@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/production",
     title: t.pages.production.metaTitle,
     description: t.pages.production.metaDescription,
-    image: "/images/company/3.jpg",
+    image: "/images/heroes/production.jpg",
   });
 }
 
@@ -29,10 +29,10 @@ export default async function ProductionPage() {
         path="/production"
         title={t.pages.production.metaTitle}
         description={t.pages.production.metaDescription}
-        image={"/images/company/3.jpg"}
+        image={"/images/heroes/production.jpg"}
         crumbs={[{ name: t.nav.production, path: "/production" }]}
       />
-      <PageHero title={t.pages.production.title} text={t.pages.production.text} image="/images/company/3.jpg" />
+      <PageHero title={t.pages.production.title} text={t.pages.production.text} image="/images/heroes/production.jpg" />
       <StatsBar />
       <ProductionUnits />
       <FactoryFacts />

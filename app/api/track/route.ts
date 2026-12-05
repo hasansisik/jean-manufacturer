@@ -3,6 +3,8 @@ import { API_URL } from "@/lib/api";
 import { ADMIN_COOKIE } from "@/lib/admin";
 
 /** Headers the API needs to identify the visitor (IP, browser, location). */
+const ADMIN_MARKED_COOKIE = "jm_admin_marked";
+
 const FORWARDED = [
   "user-agent",
   "x-forwarded-for",
@@ -30,10 +32,13 @@ export async function POST(request: NextRequest) {
     if (value) headers[name] = value;
   }
   const adminToken = request.cookies.get(ADMIN_COOKIE)?.value;
+  // The admin's connection only needs to be reported once a day, not on every event
+  const markAdmin = !!adminToken && !request.cookies.has(ADMIN_MARKED_COOKIE);
 
   after(async () => {
     try {
       if (adminToken) {
+        if (!markAdmin) return;
         await fetch(`${API_URL}/v1/analytics/admin-connection`, {
           method: "POST",
           headers: { ...headers, Authorization: `Bearer ${adminToken}` },
@@ -50,5 +55,9 @@ export async function POST(request: NextRequest) {
     }
   });
 
-  return new Response(null, { status: 204 });
+  const response = new Response(null, { status: 204 });
+  if (markAdmin) {
+    response.headers.append("Set-Cookie", `${ADMIN_MARKED_COOKIE}=1; Path=/; Max-Age=86400; HttpOnly; SameSite=Lax`);
+  }
+  return response;
 }

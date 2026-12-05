@@ -123,6 +123,21 @@ const it: Dictionary = {
         text: "Tonalità azzurro cielo e candeggiate con leggere abrasioni — un best-seller estivo.",
         specs: ["Bleach", "Enzyme", "Mano morbida"],
       },
+      slim: {
+        title: "Slim fit",
+        text: "Jeans slim dalla linea pulita con gamba affusolata: un best seller di ogni stagione nei lavaggi scuri e medi.",
+        specs: ["Denim elasticizzato", "Gamba affusolata", "5 tasche"],
+      },
+      cargo: {
+        title: "Jeans cargo",
+        text: "Denim con tasche cargo laterali e gamba dritta comoda, un must dello streetwear.",
+        specs: ["Tasche cargo", "Vestibilità comoda", "Lavaggio stone"],
+      },
+      jacket: {
+        title: "Giacche di jeans",
+        text: "Giacche in denim classiche e in jacquard destroyed, abbinate alla vostra linea di jeans.",
+        specs: ["Denim jacquard", "Destroyed", "Taglio trucker"],
+      },
       fashion: {
         title: "Dettagli moda",
         text: "Bande laterali, nastri, zip e ricami per far risaltare la vostra linea.",

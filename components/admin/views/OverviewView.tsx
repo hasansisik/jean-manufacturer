@@ -6,6 +6,7 @@ import { FilePen, FileText, Inbox, Plus, TrendingUp } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "@/lib/store/hooks";
 import { fetchStats, selectStats } from "@/lib/store/slices/statsSlice";
 import PageHeader from "@/components/admin/PageHeader";
+import AnalyticsSummary from "@/components/admin/analytics/AnalyticsSummary";
 import { ErrorBlock, LoadingBlock } from "@/components/admin/AsyncState";
 import { formatDate, messageStatusVariant } from "@/components/admin/format";
 import { Badge } from "@/components/admin/ui/badge";
@@ -26,7 +27,7 @@ export default function OverviewView() {
     <PageHeader
       crumbs={[{ label: "Genel bakış" }]}
       title="Genel bakış"
-      description="Blog ve teklif taleplerinin özeti."
+      description="Site analitiği, blog ve teklif taleplerinin özeti."
       actions={
         <Button asChild>
           <Link href="/dashboard/blogs/new">
@@ -80,6 +81,8 @@ export default function OverviewView() {
             </Link>
           ))}
         </div>
+
+        <AnalyticsSummary />
 
         <div className="grid gap-6 xl:grid-cols-5">
           <Card className="xl:col-span-3">

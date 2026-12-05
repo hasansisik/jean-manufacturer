@@ -66,7 +66,7 @@ async function CategoryContent({ params }: Pick<Props, "params">) {
         ]}
         items={posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` }))}
       />
-      <PageHero title={category.name} text={category.description} image="/images/gallery/1.jpeg" />
+      <PageHero title={category.name} text={category.description} image="/images/heroes/blog.jpg" />
       <CategoryNav active={slug} />
       <Section>
         {posts.length > 0 ? <PostGrid posts={posts} /> : <p className="text-muted">{t.blog.emptyCategory}</p>}

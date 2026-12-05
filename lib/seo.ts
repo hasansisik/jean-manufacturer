@@ -9,7 +9,7 @@ import { defaultLocale, locales, localeTags, localizeHref, type Locale } from "@
  */
 
 export const SITE_URL = "https://jean-manufacturer.com";
-export const DEFAULT_OG_IMAGE = "/images/hero-poster.jpg";
+export const DEFAULT_OG_IMAGE = "/images/heroes/production.jpg";
 
 const ogLocale = (locale: Locale) => localeTags[locale].replace("-", "_");
 export const absoluteUrl = (path: string) => `${SITE_URL}${path}`;

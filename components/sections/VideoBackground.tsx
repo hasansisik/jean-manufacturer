@@ -1,45 +1,74 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Icon from "@/components/ui/Icon";
 
-type Props = { src: string; poster: string; pauseLabel: string; playLabel: string };
+const REDUCED = "(prefers-reduced-motion: reduce)";
+const subscribeReduced = (cb: () => void) => {
+  const mq = window.matchMedia(REDUCED);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
 
-/** Muted, looping background video with an accessible pause toggle. */
-export default function VideoBackground({ src, poster, pauseLabel, playLabel }: Props) {
-  const ref = useRef<HTMLVideoElement>(null);
+type Props = { sources: string[]; poster: string; pauseLabel: string; playLabel: string };
+
+/**
+ * Muted background videos played one after another (then from the start
+ * again), cross-fading between clips. Only the playing clip and the next one
+ * are loaded. Has an accessible pause toggle and respects reduced motion.
+ */
+export default function VideoBackground({ sources, poster, pauseLabel, playLabel }: Props) {
+  const refs = useRef<(HTMLVideoElement | null)[]>([]);
+  const [active, setActive] = useState(0);
+  // Mirrors the active clip's play/pause events
   const [playing, setPlaying] = useState(true);
+  const reduced = useSyncExternalStore(subscribeReduced, () => window.matchMedia(REDUCED).matches, () => false);
+  const next = (active + 1) % sources.length;
 
+  // Start the active clip from the beginning; keep the others paused
   useEffect(() => {
-    // Respect users who prefer reduced motion.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      ref.current?.pause();
-    }
-  }, []);
+    refs.current.forEach((video, i) => {
+      if (!video) return;
+      if (i === active) {
+        video.currentTime = 0;
+        if (reduced) video.pause();
+        else video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, [active, reduced]);
 
   const toggle = () => {
-    const v = ref.current;
-    if (!v) return;
-    if (v.paused) v.play();
-    else v.pause();
+    const video = refs.current[active];
+    if (!video) return;
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
   };
 
   return (
     <>
-      <video
-        ref={ref}
-        className="absolute inset-0 h-full w-full object-cover"
-        src={src}
-        poster={poster}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        aria-hidden
-      />
+      {sources.map((src, i) => (
+        <video
+          key={src}
+          ref={(el) => {
+            refs.current[i] = el;
+          }}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${i === active ? "opacity-100" : "opacity-0"}`}
+          src={src}
+          poster={i === 0 ? poster : undefined}
+          muted
+          playsInline
+          // A single clip loops on its own; several clips hand over on `ended`
+          loop={sources.length === 1}
+          autoPlay={i === 0 && !reduced}
+          preload={i === active ? "auto" : i === next ? "auto" : "none"}
+          onEnded={() => setActive(next)}
+          onPlay={() => i === active && setPlaying(true)}
+          onPause={() => i === active && !refs.current[i]?.ended && setPlaying(false)}
+          aria-hidden
+        />
+      ))}
       <button
         type="button"
         onClick={toggle}

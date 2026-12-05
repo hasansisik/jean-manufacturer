@@ -123,6 +123,21 @@ const nl: Dictionary = {
         text: "Hemelsblauwe en gebleekte tinten met subtiele slijtage — een zomerse bestseller.",
         specs: ["Bleach", "Enzyme", "Zachte handfeel"],
       },
+      slim: {
+        title: "Slim fit",
+        text: "Strakke slim-fit jeans met taps toelopende pijp — een bestseller in elk seizoen, in donkere en middelblauwe wassingen.",
+        specs: ["Stretchdenim", "Taps toelopend", "5 zakken"],
+      },
+      cargo: {
+        title: "Cargojeans",
+        text: "Denim met cargozakken opzij en een losse rechte pijp, een streetwear-favoriet.",
+        specs: ["Cargozakken", "Losse pasvorm", "Stonewash"],
+      },
+      jacket: {
+        title: "Spijkerjassen",
+        text: "Klassieke en distressed jacquard spijkerjassen, afgestemd op uw jeanslijn.",
+        specs: ["Jacquard denim", "Distressed", "Trucker-model"],
+      },
       fashion: {
         title: "Fashion details",
         text: "Zijstrepen, tapes, ritsen en borduursels om uw collectie te laten opvallen.",
