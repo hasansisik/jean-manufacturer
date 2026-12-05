@@ -287,7 +287,7 @@ const es: Dictionary = {
   factory: {
     label: "Fábrica en Estambul",
     title: "Informe de capacidad",
-    imageAlt: "Interior de la fábrica de IEC en Esenler, Estambul",
+    imageAlt: "Patronaje asistido por ordenador y plóter en IEC",
     facts: [
       { label: "Ubicación", value: "Esenler, Estambul" },
       { label: "Superficie de producción", value: "700 m²" },
@@ -326,9 +326,9 @@ const es: Dictionary = {
         "Agradecemos a nuestros clientes su confianza y mantenemos nuestro compromiso con la integridad, los altos estándares, productos superiores, precios competitivos y un servicio al cliente excepcional.",
       ],
       photoAlts: [
-        "Planta de producción de denim de IEC en Estambul",
-        "Línea de confección en la fábrica de IEC",
-        "Jeans terminados en la fábrica de IEC",
+        "Showroom de IEC y mesa de reuniones con muestras de denim",
+        "Una reunión con clientes en el showroom de IEC en Estambul",
+        "Recepción de IEC – Istanbul Export Center",
       ],
     },
     privateLabel: {
@@ -341,7 +341,7 @@ const es: Dictionary = {
       sectionTitle: "Cada detalle lleva su nombre",
       sectionText:
         "Desde la primera muestra de ajuste hasta la caja final, sus jeans se fabrican según sus especificaciones y se terminan con su marca.",
-      imageAlt: "Jeans de marca blanca en lavado claro",
+      imageAlt: "Vaqueros private label doblados en varios lavados",
       customisation: [
         "Etiquetas tejidas, parches de cuero y de jacron",
         "Botones, remaches y tiradores de cremallera con marca",

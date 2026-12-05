@@ -287,7 +287,7 @@ const de: Dictionary = {
   factory: {
     label: "Werk in Istanbul",
     title: "Kapazitätsbericht",
-    imageAlt: "Einblick in das IEC-Werk in Esenler, Istanbul",
+    imageAlt: "Computergestützte Schnitterstellung und Plotter bei IEC",
     facts: [
       { label: "Standort", value: "Esenler, Istanbul" },
       { label: "Produktionsfläche", value: "700 m²" },
@@ -326,9 +326,9 @@ const de: Dictionary = {
         "Wir danken unseren Kunden für ihr Vertrauen und stehen weiterhin für Integrität, hohe Standards, erstklassige Produkte, wettbewerbsfähige Preise und herausragenden Kundenservice.",
       ],
       photoAlts: [
-        "IEC-Denimproduktion in Istanbul",
-        "Nählinie im IEC-Werk",
-        "Fertige Jeans im IEC-Werk",
+        "IEC-Showroom und Besprechungstisch mit Denim-Mustern",
+        "Ein Kundentermin im IEC-Showroom in Istanbul",
+        "Empfang von IEC – Istanbul Export Center",
       ],
     },
     privateLabel: {
@@ -341,7 +341,7 @@ const de: Dictionary = {
       sectionTitle: "Jedes Detail trägt Ihren Namen",
       sectionText:
         "Vom ersten Passformmuster bis zum fertigen Karton werden Ihre Jeans nach Ihrer Spezifikation gefertigt und mit Ihrem Branding veredelt.",
-      imageAlt: "Hell gewaschene Private-Label-Jeans",
+      imageAlt: "Gefaltete Private-Label-Jeans in verschiedenen Waschungen",
       customisation: [
         "Webetiketten, Leder- und Jacron-Patches",
         "Gebrandete Knöpfe, Nieten und Zipper",

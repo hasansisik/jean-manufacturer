@@ -287,7 +287,7 @@ const nl: Dictionary = {
   factory: {
     label: "Fabriek in Istanbul",
     title: "Capaciteitsrapport",
-    imageAlt: "In de IEC-fabriek in Esenler, Istanbul",
+    imageAlt: "Computergestuurd patroontekenen en plotter bij IEC",
     facts: [
       { label: "Locatie", value: "Esenler, Istanbul" },
       { label: "Productieruimte", value: "700 m²" },
@@ -326,9 +326,9 @@ const nl: Dictionary = {
         "Wij danken onze klanten voor hun vertrouwen en blijven ons inzetten voor integriteit, hoge normen, superieure producten, concurrerende prijzen en uitstekende klantenservice.",
       ],
       photoAlts: [
-        "IEC-denimproductievloer in Istanbul",
-        "Naailijn in de IEC-fabriek",
-        "Afgewerkte jeans in de IEC-fabriek",
+        "IEC-showroom en vergadertafel met denimstalen",
+        "Een klantgesprek in de IEC-showroom in Istanbul",
+        "Receptie van IEC – Istanbul Export Center",
       ],
     },
     privateLabel: {
@@ -341,7 +341,7 @@ const nl: Dictionary = {
       sectionTitle: "Elk detail draagt uw naam",
       sectionText:
         "Van het eerste pasvormsample tot de laatste doos worden uw jeans volgens uw specificatie gemaakt en afgewerkt met uw branding.",
-      imageAlt: "Lichtgewassen private label jeans",
+      imageAlt: "Gevouwen private label jeans in verschillende wassingen",
       customisation: [
         "Geweven labels, leren en jacron patches",
         "Merkknopen, klinknagels en ritstrekkers",

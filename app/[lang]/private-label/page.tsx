@@ -41,7 +41,7 @@ export default async function PrivateLabelPage() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="relative aspect-square overflow-hidden bg-stone">
             <Image
-              src="/images/gallery/5.jpeg"
+              src="/images/iec/folded-jeans.jpg"
               alt={p.imageAlt}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"

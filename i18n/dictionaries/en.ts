@@ -290,7 +290,7 @@ const en = {
   factory: {
     label: "Factory in Istanbul",
     title: "Capacity report",
-    imageAlt: "Inside the IEC factory in Esenler, Istanbul",
+    imageAlt: "Computer-aided pattern making and plotter at IEC",
     facts: [
       { label: "Location", value: "Esenler, Istanbul" },
       { label: "Production area", value: "700 m²" },
@@ -329,9 +329,9 @@ const en = {
         "We thank our customers for their trust and remain committed to high integrity, high standards, superior products, competitive pricing and outstanding customer service.",
       ],
       photoAlts: [
-        "IEC denim production floor in Istanbul",
-        "Sewing line at the IEC factory",
-        "Finished jeans at the IEC factory",
+        "IEC showroom and meeting table with denim samples",
+        "A client meeting in the IEC showroom in Istanbul",
+        "Reception of IEC – Istanbul Export Center",
       ],
     },
     privateLabel: {
@@ -344,7 +344,7 @@ const en = {
       sectionTitle: "Every detail carries your name",
       sectionText:
         "From the first fit sample to the final carton, your jeans are made to your specification and finished with your branding.",
-      imageAlt: "Light wash private label jeans",
+      imageAlt: "Folded private label jeans in several washes",
       customisation: [
         "Woven labels, leather and jacron patches",
         "Branded buttons, rivets and zip pullers",

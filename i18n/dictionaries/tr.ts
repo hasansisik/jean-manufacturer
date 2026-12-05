@@ -287,7 +287,7 @@ const tr: Dictionary = {
   factory: {
     label: "İstanbul'daki fabrikamız",
     title: "Kapasite raporu",
-    imageAlt: "IEC'nin İstanbul Esenler'deki fabrikasından bir görünüm",
+    imageAlt: "IEC'de bilgisayarlı kalıp hazırlama ve çizici",
     facts: [
       { label: "Konum", value: "Esenler, İstanbul" },
       { label: "Üretim alanı", value: "700 m²" },
@@ -326,9 +326,9 @@ const tr: Dictionary = {
         "Bize duydukları güven için müşterilerimize teşekkür eder; dürüstlük, yüksek standartlar, üstün ürünler, rekabetçi fiyatlar ve mükemmel müşteri hizmetine olan bağlılığımızı sürdürürüz.",
       ],
       photoAlts: [
-        "IEC'nin İstanbul'daki denim üretim alanı",
-        "IEC fabrikasında dikim hattı",
-        "IEC fabrikasında bitmiş kot pantolonlar",
+        "Denim numuneleriyle IEC showroom'u ve toplantı masası",
+        "IEC'nin İstanbul showroom'unda bir müşteri görüşmesi",
+        "IEC – İstanbul Export Center resepsiyonu",
       ],
     },
     privateLabel: {
@@ -341,7 +341,7 @@ const tr: Dictionary = {
       sectionTitle: "Her detayda sizin adınız",
       sectionText:
         "İlk prova numunesinden son koliye kadar kot pantolonlarınız sizin şartnamenize göre üretilir ve markanızla tamamlanır.",
-      imageAlt: "Açık yıkamalı private label kot pantolon",
+      imageAlt: "Farklı yıkamalarda katlanmış private label kot pantolonlar",
       customisation: [
         "Dokuma etiket, deri ve jakron arma",
         "Markalı düğme, perçin ve fermuar çekeceği",

@@ -287,7 +287,7 @@ const az: Dictionary = {
   factory: {
     label: "İstanbuldakı fabrik",
     title: "İstehsal gücü hesabatı",
-    imageAlt: "IEC-in İstanbul, Esenlerdəki fabrikinin içi",
+    imageAlt: "IEC-də kompüterlə qəlib hazırlama və plotter",
     facts: [
       { label: "Ünvan", value: "Esenler, İstanbul" },
       { label: "İstehsal sahəsi", value: "700 m²" },
@@ -326,9 +326,9 @@ const az: Dictionary = {
         "Müştərilərimizə etimadlarına görə təşəkkür edir, yüksək dürüstlük, yüksək standartlar, üstün məhsullar, rəqabətli qiymətlər və mükəmməl müştəri xidmətinə sadiq qalırıq.",
       ],
       photoAlts: [
-        "IEC-in İstanbuldakı denim istehsal sahəsi",
-        "IEC fabrikində tikiş xətti",
-        "IEC fabrikində hazır cins şalvarlar",
+        "Denim nümunələri ilə IEC şourumu və görüş masası",
+        "IEC-nin İstanbuldakı şourumunda müştəri görüşü",
+        "IEC – Istanbul Export Center qəbul masası",
       ],
     },
     privateLabel: {
@@ -341,7 +341,7 @@ const az: Dictionary = {
       sectionTitle: "Hər detal sizin adınızı daşıyır",
       sectionText:
         "İlk fason nümunəsindən son qutuya qədər cins şalvarlarınız sizin tələblərinizə uyğun hazırlanır və brendinizlə tamamlanır.",
-      imageAlt: "Açıq yumalı özəl brend cins şalvar",
+      imageAlt: "Müxtəlif yumalarda qatlanmış private label cins şalvarlar",
       customisation: [
         "Toxunma etiketlər, dəri və jakron yamaqlar",
         "Brendli düymələr, pərçimlər və zəncirbənd dilçikləri",

@@ -25,7 +25,7 @@ export default async function FactoryFacts() {
         </div>
         <div className="relative aspect-[4/3] overflow-hidden bg-white">
           <Image
-            src="/images/company/3.jpg"
+            src="/images/iec/pattern-cad.jpg"
             alt={t.factory.imageAlt}
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"

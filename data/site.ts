@@ -63,10 +63,11 @@ export const collectionImages: { key: CollectionKey; image: string }[] = [
   { key: "light", image: "/images/collections/light.jpg" },
   { key: "jacket", image: "/images/collections/jacket.jpg" },
   { key: "shorts", image: "/images/collections/shorts.jpg" },
-  // No equivalent on emolos.com yet: factory photos stay
+  // Jacquard denim jackets (IEC product shots)
+  { key: "fashion", image: "/images/iec/jacket-jacquard-dark.jpg" },
+  { key: "more", image: "/images/iec/jacket-jacquard-light.jpg" },
+  // No newer photo yet
   { key: "vintage", image: "/images/gallery/9.jpeg" },
-  { key: "fashion", image: "/images/gallery/4.jpeg" },
-  { key: "more", image: "/images/gallery/15.jpeg" },
 ];
 
 export const productionUnitKeys: (keyof Dictionary["units"]["items"])[] = [
@@ -78,7 +79,7 @@ export const productionUnitKeys: (keyof Dictionary["units"]["items"])[] = [
   "packing",
 ];
 
-export const companyPhotos = ["/images/company/2.jpg", "/images/company/3.jpg", "/images/company/1.jpg"];
+export const companyPhotos = ["/images/iec/showroom.jpg", "/images/iec/meeting.jpg", "/images/iec/reception.jpg"];
 
 // "Son ürettiklerimiz": current product photos from emolos.com
 export const gallery = [...Array.from({ length: 11 }, (_, i) => `/images/lookbook/${i + 1}.jpg`), "/images/lookbook/12-slim.jpg"];
