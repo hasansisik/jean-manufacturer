@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { format, parseISO } from "date-fns";
+import { format, parseISO, subMonths } from "date-fns";
 import { tr as trDateFns } from "date-fns/locale";
 import type { DateRange } from "react-day-picker";
 import { tr } from "react-day-picker/locale";
@@ -23,9 +23,14 @@ export default function DateRangeFilter() {
   const range = useAppSelector(selectRange);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<DateRange | undefined>();
+  // Set when the calendar opens (event handler), so rendering stays pure
+  const [today, setToday] = useState<Date | null>(null);
 
   const openCalendar = (next: boolean) => {
-    if (next) setDraft(range.startDate ? { from: parseISO(range.startDate), to: parseISO(range.endDate) } : undefined);
+    if (next) {
+      setDraft(range.startDate ? { from: parseISO(range.startDate), to: parseISO(range.endDate) } : undefined);
+      setToday(new Date());
+    }
     setOpen(next);
   };
 
@@ -72,8 +77,8 @@ export default function DateRangeFilter() {
             numberOfMonths={2}
             selected={draft}
             onSelect={setDraft}
-            defaultMonth={draft?.from ?? new Date(Date.now() - 30 * 864e5)}
-            disabled={{ after: new Date() }}
+            defaultMonth={draft?.from ?? (today ? subMonths(today, 1) : undefined)}
+            disabled={today ? { after: today } : undefined}
           />
           <div className="flex items-center justify-between gap-3 border-t p-3">
             <p className="text-xs text-muted-foreground">

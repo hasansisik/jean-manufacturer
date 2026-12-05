@@ -39,7 +39,7 @@ export default function RealtimeCard() {
           </span>
           Şu an sitede
         </CardTitle>
-        <CardDescription>Son 5 dakikada etkin olan gerçek ziyaretçiler · 30 sn'de bir yenilenir</CardDescription>
+        <CardDescription>Son 5 dakikada etkin olan gerçek ziyaretçiler · her 30 saniyede yenilenir</CardDescription>
         <CardAction>
           <span className="text-3xl font-semibold tabular-nums">{data?.onlineCount ?? "–"}</span>
         </CardAction>

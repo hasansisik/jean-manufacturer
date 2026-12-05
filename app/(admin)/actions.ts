@@ -236,7 +236,8 @@ const rangeParams = (r: DateRangeQuery) => (r.startDate ? { startDate: r.startDa
 
 export const getAnalyticsOverview = async (range: DateRangeQuery) =>
   run(async () => {
-    const { success: _, ...data } = await adminFetch<AnalyticsOverview & { success: boolean }>(`/analytics/overview?${qs(rangeParams(range))}`);
+    const data = await adminFetch<AnalyticsOverview & { success?: boolean }>(`/analytics/overview?${qs(rangeParams(range))}`);
+    delete data.success;
     return ok(data as AnalyticsOverview);
   });
 

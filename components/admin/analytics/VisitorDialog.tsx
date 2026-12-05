@@ -94,12 +94,12 @@ export default function VisitorDialog() {
             <div>
               <p className="mb-2 text-sm font-medium">Gezinme geçmişi ({data.events.length})</p>
               <ScrollArea className="h-[40vh] pr-3">
-                <ol className="relative grid gap-0.5 border-l pl-5">
+                <ol className="relative ml-3 grid gap-0.5 border-l pl-5">
                   {data.events.map((e) => {
                     const Icon = ICONS[e.eventType] ?? FileText;
                     return (
                       <li key={e._id} className="relative py-1.5">
-                        <span className="absolute top-2 -left-[29px] flex size-4 items-center justify-center rounded-full border bg-background">
+                        <span className="absolute top-2 -left-[28.5px] flex size-4 items-center justify-center rounded-full border bg-background">
                           <Icon className="size-2.5" />
                         </span>
                         <div className="flex items-baseline justify-between gap-3 text-sm">

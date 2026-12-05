@@ -7,7 +7,9 @@ const nf = new Intl.NumberFormat("tr-TR");
 /** % change against the previous period of the same length. */
 function Delta({ now, before, inverse = false, suffix = "%" }: { now: number; before: number; inverse?: boolean; suffix?: string }) {
   if (!before && !now) return <span className="text-xs text-muted-foreground">—</span>;
-  const change = before ? ((now - before) / before) * 100 : 100;
+  // Nothing to compare with in the previous period
+  if (!before) return <span className="text-xs font-medium text-muted-foreground">yeni</span>;
+  const change = ((now - before) / before) * 100;
   const rounded = Math.round(change * 10) / 10;
   const good = inverse ? rounded < 0 : rounded > 0;
   const Icon = rounded === 0 ? Minus : rounded > 0 ? ArrowUpRight : ArrowDownRight;
@@ -39,7 +41,7 @@ export default function KpiCards({ data }: { data: AnalyticsOverview }) {
       label: "Dönüşüm",
       value: nf.format(stats.conversions),
       delta: <Delta now={stats.conversions} before={previous.conversions} />,
-      hint: stats.visitors ? `Ziyaretçilerin %${((stats.conversions / stats.visitors) * 100).toFixed(1)}'i kadar` : "Form, WhatsApp, telefon, e-posta",
+      hint: "Teklif formu, WhatsApp, telefon, e-posta ve AI özeti",
     },
     {
       label: "Hemen çıkma oranı",

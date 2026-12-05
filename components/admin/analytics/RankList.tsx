@@ -24,7 +24,7 @@ const nf = new Intl.NumberFormat("tr-TR");
 
 function Rows({ rows, max, total }: { rows: RankRow[]; max: number; total: number }) {
   return (
-    <ul className="grid gap-1">
+    <ul className="grid grid-cols-1 gap-1">
       {rows.map((row) => {
         const content = (
           <>
@@ -33,7 +33,7 @@ function Rows({ rows, max, total }: { rows: RankRow[]; max: number; total: numbe
               className="absolute inset-y-0 left-0 rounded-md bg-primary/[0.07]"
               style={{ width: `${max ? Math.max((row.value / max) * 100, 2) : 0}%` }}
             />
-            <span className="relative flex min-w-0 items-center gap-2">
+            <span className="relative flex min-w-0 flex-1 items-center gap-2">
               {row.prefix}
               <span className="min-w-0">
                 <span className="block truncate">{row.label}</span>
@@ -49,7 +49,7 @@ function Rows({ rows, max, total }: { rows: RankRow[]; max: number; total: numbe
         );
         const cls = "relative flex w-full items-center justify-between gap-3 overflow-hidden rounded-md px-2.5 py-1.5 text-left text-sm";
         return (
-          <li key={row.key}>
+          <li key={row.key} className="min-w-0">
             {row.onClick ? (
               <button type="button" onClick={row.onClick} className={`${cls} hover:bg-muted`}>
                 {content}

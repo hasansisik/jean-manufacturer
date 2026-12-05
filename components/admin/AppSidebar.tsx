@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { ExternalLink, FileText, FolderTree, LayoutDashboard, Mail } from "lucide-react";
+import { ChartLine, ExternalLink, FileText, FolderTree, LayoutDashboard, Mail } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -21,6 +21,7 @@ import {
 
 const nav = [
   { href: "/dashboard", label: "Genel bakış", icon: LayoutDashboard, exact: true },
+  { href: "/dashboard/analytics", label: "Analitik", icon: ChartLine },
   { href: "/dashboard/blogs", label: "Blog yazıları", icon: FileText },
   { href: "/dashboard/categories", label: "Kategoriler", icon: FolderTree },
   { href: "/dashboard/messages", label: "Teklif talepleri", icon: Mail },
