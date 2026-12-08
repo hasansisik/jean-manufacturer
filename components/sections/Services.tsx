@@ -14,7 +14,7 @@ export default async function Services({ title }: { title?: string }) {
         text={t.services.text}
         tone="light"
       />
-      <FeatureGrid items={t.services.items} tone="dark" />
+      <FeatureGrid items={t.services.items} tone="dark" icons={["label", "pattern", "wash", "production"]} />
     </Section>
   );
 }

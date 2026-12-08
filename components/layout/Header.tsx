@@ -68,7 +68,7 @@ export default function Header({ locale, nav, quoteLabel }: Props) {
               key={item.key}
               href={item.href}
               aria-current={item.active ? "page" : undefined}
-              className={`text-sm transition-opacity ${item.active ? "opacity-100" : "opacity-60 hover:opacity-100"}`}
+              className={`text-sm font-medium transition-opacity ${item.active ? "opacity-100" : "opacity-70 hover:opacity-100"}`}
             >
               {item.label}
             </Link>

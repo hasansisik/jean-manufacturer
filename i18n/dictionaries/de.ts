@@ -326,7 +326,7 @@ const de: Dictionary = {
         "Wir danken unseren Kunden für ihr Vertrauen und stehen weiterhin für Integrität, hohe Standards, erstklassige Produkte, wettbewerbsfähige Preise und herausragenden Kundenservice.",
       ],
       photoAlts: [
-        "IEC-Showroom und Besprechungstisch mit Denim-Mustern",
+        "Gebäude von IEC – Istanbul Export Center",
         "Ein Kundentermin im IEC-Showroom in Istanbul",
         "Empfang von IEC – Istanbul Export Center",
       ],

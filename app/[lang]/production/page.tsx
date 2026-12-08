@@ -32,7 +32,7 @@ export default async function ProductionPage() {
         image={"/images/heroes/production.jpg"}
         crumbs={[{ name: t.nav.production, path: "/production" }]}
       />
-      <PageHero title={t.pages.production.title} text={t.pages.production.text} image="/images/heroes/production.jpg" />
+      <PageHero title={t.pages.production.title} text={t.pages.production.text} image="/images/emolos-uretim.PNG" />
       <StatsBar />
       <ProductionUnits />
       <FactoryFacts />

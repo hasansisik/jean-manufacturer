@@ -33,7 +33,7 @@ export default async function CollectionsPage() {
         image={"/images/heroes/collections.jpg"}
         crumbs={[{ name: t.nav.collections, path: "/collections" }]}
       />
-      <PageHero title={p.title} text={p.text} image="/images/heroes/collections.jpg" />
+      <PageHero title={p.title} text={p.text} image="/images/emolos-colection.jpeg" imagePosition="50% 38%" />
 
       <div className="border-b border-line">
         <Container>

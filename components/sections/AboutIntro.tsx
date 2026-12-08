@@ -9,9 +9,9 @@ export default async function AboutIntro() {
   return (
     <Section>
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-        <div className="relative aspect-[4/5] overflow-hidden bg-stone">
+        <div className="relative aspect-[4/3] overflow-hidden bg-stone">
           <Image
-            src="/images/about-emolos.jpg"
+            src="/images/IMG_0850.PNG"
             alt={t.gallery.alt}
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"

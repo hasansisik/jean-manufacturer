@@ -14,6 +14,9 @@ export default function Logo({ locale, className = "" }: { locale: Locale; class
         priority
         className="h-9 w-auto object-contain md:h-10"
       />
+      <span className="flex h-9 items-center whitespace-nowrap bg-[#00477f] pr-3 text-[11px] font-medium uppercase tracking-wide text-white md:h-10 md:text-xs">
+        Istanbul Export Center
+      </span>
     </Link>
   );
 }

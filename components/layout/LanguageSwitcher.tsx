@@ -68,7 +68,7 @@ export default function LanguageSwitcher({ locale, label, variant = "dropdown" }
         aria-expanded={open}
         aria-haspopup="true"
         aria-label={label}
-        className="flex h-10 items-center gap-1.5 text-sm uppercase opacity-80 transition-opacity hover:opacity-100"
+        className="flex h-10 items-center gap-1.5 text-sm font-medium uppercase opacity-80 transition-opacity hover:opacity-100"
       >
         {locale}
         <svg viewBox="0 0 12 12" className={`h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden>

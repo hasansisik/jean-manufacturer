@@ -79,7 +79,7 @@ export const productionUnitKeys: (keyof Dictionary["units"]["items"])[] = [
   "packing",
 ];
 
-export const companyPhotos = ["/images/iec/showroom.jpg", "/images/iec/meeting.jpg", "/images/iec/reception.jpg"];
+export const companyPhotos = ["/images/IMG_0850.PNG", "/images/iec/meeting.jpg", "/images/iec/reception.jpg"];
 
 // "Son ürettiklerimiz": current product photos from emolos.com
 export const gallery = [...Array.from({ length: 11 }, (_, i) => `/images/lookbook/${i + 1}.jpg`), "/images/lookbook/12-slim.jpg"];

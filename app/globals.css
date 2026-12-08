@@ -79,3 +79,36 @@ body {
 .rich-content td { border-bottom: 1px solid var(--color-line); padding: 0.75rem 0.5rem; text-align: left; vertical-align: top; }
 .rich-content th { color: var(--color-ink); font-weight: 600; border-bottom-color: var(--color-ink); }
 .rich-content .table-scroll { overflow-x: auto; }
+
+/* ---------- Animated feature icons (components/ui/AnimatedIcon.tsx) ---------- */
+.ai-icon * { transform-box: view-box; }
+.ai-write { animation: ai-write 3.6s ease-in-out infinite; }
+.ai-snip-a { animation: ai-snip-a 0.9s ease-in-out infinite alternate; }
+.ai-snip-b { animation: ai-snip-b 0.9s ease-in-out infinite alternate; }
+.ai-dash { animation: ai-dash 2.4s linear infinite; }
+.ai-needle { animation: ai-needle 0.5s ease-in-out infinite alternate; }
+.ai-drive { animation: ai-drive 0.5s ease-in-out infinite alternate; }
+.ai-swing { animation: ai-swing 2.4s ease-in-out infinite alternate; }
+.ai-spin { animation: ai-spin 6s linear infinite; }
+.ai-draw { stroke-dasharray: 1; animation: ai-draw 3s ease-in-out infinite; }
+.ai-orbit { animation: ai-spin 5s linear infinite; }
+.ai-drop { animation: ai-drop 2.4s ease-in-out infinite; }
+.ai-flap-l { animation: ai-flap-l 3s ease-in-out infinite; }
+.ai-flap-r { animation: ai-flap-r 3s ease-in-out infinite; }
+
+@keyframes ai-write { 0% { transform: scaleX(0); } 30%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes ai-snip-a { to { transform: rotate(-9deg); } }
+@keyframes ai-snip-b { to { transform: rotate(9deg); } }
+@keyframes ai-dash { to { stroke-dashoffset: 24; } } /* multiple of every dash pattern used */
+@keyframes ai-needle { to { transform: translateY(4px); } }
+@keyframes ai-drive { to { transform: translateY(-1px); } }
+@keyframes ai-swing { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes ai-spin { to { transform: rotate(360deg); } }
+@keyframes ai-draw { 0% { stroke-dashoffset: 1; } 40%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+@keyframes ai-flap-l { 0%, 15% { transform: rotate(-55deg); } 45%, 85% { transform: rotate(0); } 100% { transform: rotate(-55deg); } }
+@keyframes ai-flap-r { 0%, 15% { transform: rotate(55deg); } 45%, 85% { transform: rotate(0); } 100% { transform: rotate(55deg); } }
+@keyframes ai-drop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-icon * { animation: none !important; }
+}

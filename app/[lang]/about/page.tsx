@@ -36,7 +36,7 @@ export default async function AboutPage() {
         image={"/images/iec/building.jpg"}
         crumbs={[{ name: t.nav.about, path: "/about" }]}
       />
-      <PageHero title={p.title} text={t.company.motto} image="/images/iec/building.jpg" />
+      <PageHero title={p.title} text={t.company.motto} image="/images/iec/showroom.jpg" />
       <StatsBar />
 
       <Section>

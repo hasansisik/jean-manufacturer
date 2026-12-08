@@ -19,7 +19,7 @@ export default async function ProcessSteps() {
           </Button>
         }
       />
-      <FeatureGrid items={t.process.items} />
+      <FeatureGrid items={t.process.items} icons={["brief", "pattern", "production", "ship"]} />
     </Section>
   );
 }

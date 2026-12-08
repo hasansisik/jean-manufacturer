@@ -9,7 +9,7 @@ export default async function PostCard({ post }: { post: Post }) {
   return (
     <article className="group">
       <LocalLink href={`/blog/${post.slug}`} className="block">
-        <div className="relative aspect-[4/3] overflow-hidden bg-stone">
+        <div className="relative aspect-square overflow-hidden bg-stone">
           <Image
             src={post.coverImage}
             alt={post.title}

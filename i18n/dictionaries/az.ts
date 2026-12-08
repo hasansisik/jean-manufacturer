@@ -326,7 +326,7 @@ const az: Dictionary = {
         "Müştərilərimizə etimadlarına görə təşəkkür edir, yüksək dürüstlük, yüksək standartlar, üstün məhsullar, rəqabətli qiymətlər və mükəmməl müştəri xidmətinə sadiq qalırıq.",
       ],
       photoAlts: [
-        "Denim nümunələri ilə IEC şourumu və görüş masası",
+        "IEC – İstanbul Export Center binası",
         "IEC-nin İstanbuldakı şourumunda müştəri görüşü",
         "IEC – Istanbul Export Center qəbul masası",
       ],

@@ -39,7 +39,7 @@ const tr: Dictionary = {
     motto: "Bağlılık, en ileri teknoloji ve ustalık",
     slogan: "İlk seferde doğru yap",
     description:
-      "Otuz yılı aşkın tecrübesiyle IEC, İstanbul'da tüm süreci tek elden yöneten bir private label kot pantolon üreticisidir. Erkek, kadın ve çocuk denim ürünlerini sizin etiketinizle ya da bizim etiketimizle üretiyoruz.",
+      "Otuz yılı aşkın tecrübesiyle IEC, Türkiye'de tüm süreci tek elden yöneten bir private label kot pantolon üreticisidir. Erkek, kadın ve çocuk denim ürünlerini sizin etiketinizle ya da bizim etiketimizle üretiyoruz.",
   },
 
   hero: {
@@ -326,7 +326,7 @@ const tr: Dictionary = {
         "Bize duydukları güven için müşterilerimize teşekkür eder; dürüstlük, yüksek standartlar, üstün ürünler, rekabetçi fiyatlar ve mükemmel müşteri hizmetine olan bağlılığımızı sürdürürüz.",
       ],
       photoAlts: [
-        "Denim numuneleriyle IEC showroom'u ve toplantı masası",
+        "IEC – İstanbul Export Center binası",
         "IEC'nin İstanbul showroom'unda bir müşteri görüşmesi",
         "IEC – İstanbul Export Center resepsiyonu",
       ],

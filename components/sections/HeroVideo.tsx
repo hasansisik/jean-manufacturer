@@ -9,7 +9,7 @@ export default async function HeroVideo() {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
 
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink text-white">
+    <section className="relative isolate flex min-h-[70svh] flex-col justify-end overflow-hidden bg-ink text-white">
       <VideoBackground
         sources={hero.videos}
         poster={hero.poster}
@@ -18,12 +18,12 @@ export default async function HeroVideo() {
       />
       <div className="absolute inset-0 bg-black/50" aria-hidden />
 
-      <Container className="relative z-10 pb-24 pt-40 md:pb-16">
-        <h1 className="max-w-4xl text-4xl font-medium leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
+      <Container className="relative z-10 pb-16 pt-32 md:pb-10">
+        <h1 className="max-w-4xl text-4xl font-medium leading-[1.05] tracking-tight md:text-5xl lg:text-6xl">
           {t.hero.title}
         </h1>
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">{t.hero.text}</p>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">{t.hero.text}</p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button href="/contact" variant="light">
             {t.common.requestQuote}
           </Button>
@@ -32,7 +32,7 @@ export default async function HeroVideo() {
           </Button>
         </div>
 
-        <dl className="mt-16 grid grid-cols-2 gap-y-8 border-t border-white/20 pt-8 md:mt-20 md:grid-cols-3">
+        <dl className="mt-12 grid grid-cols-2 gap-y-8 border-t border-white/20 pt-6 md:mt-14 md:grid-cols-3">
           {stats.map((s) => (
             <div key={s.key}>
               <dd className="text-2xl font-medium tracking-tight md:text-3xl">

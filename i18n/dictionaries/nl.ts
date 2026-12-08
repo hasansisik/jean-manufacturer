@@ -326,7 +326,7 @@ const nl: Dictionary = {
         "Wij danken onze klanten voor hun vertrouwen en blijven ons inzetten voor integriteit, hoge normen, superieure producten, concurrerende prijzen en uitstekende klantenservice.",
       ],
       photoAlts: [
-        "IEC-showroom en vergadertafel met denimstalen",
+        "Gebouw van IEC – Istanbul Export Center",
         "Een klantgesprek in de IEC-showroom in Istanbul",
         "Receptie van IEC – Istanbul Export Center",
       ],

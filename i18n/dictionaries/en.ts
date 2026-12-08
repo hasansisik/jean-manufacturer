@@ -329,7 +329,7 @@ const en = {
         "We thank our customers for their trust and remain committed to high integrity, high standards, superior products, competitive pricing and outstanding customer service.",
       ],
       photoAlts: [
-        "IEC showroom and meeting table with denim samples",
+        "IEC – Istanbul Export Center building",
         "A client meeting in the IEC showroom in Istanbul",
         "Reception of IEC – Istanbul Export Center",
       ],
