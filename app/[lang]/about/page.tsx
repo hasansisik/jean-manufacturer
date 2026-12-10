@@ -36,7 +36,12 @@ export default async function AboutPage() {
         image={"/images/iec/building.jpg"}
         crumbs={[{ name: t.nav.about, path: "/about" }]}
       />
-      <PageHero title={p.title} text={t.company.motto} image="/images/iec/showroom.jpg" />
+      <PageHero
+        title={p.title}
+        text={t.company.motto}
+        image="/images/iec/showroom.jpg"
+        video={{ src: "/videos/about.mp4", pauseLabel: t.common.pauseVideo, playLabel: t.common.playVideo }}
+      />
       <StatsBar />
 
       <Section>

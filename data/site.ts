@@ -40,7 +40,7 @@ export const navigation: { key: NavKey; href: string }[] = [
 
 export const hero = {
   /** Played one after another, then from the start again. */
-  videos: ["/videos/hero-1.mp4", "/videos/hero-2.mp4", "/videos/hero-3.mp4"],
+  videos: ["/videos/hero-2.mp4", "/videos/hero-1.mp4", "/videos/hero-3.mp4"],
   poster: "/images/heroes/production.jpg",
 };
 
