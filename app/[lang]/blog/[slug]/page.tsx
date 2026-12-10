@@ -5,8 +5,8 @@ import { notFound } from "next/navigation";
 import { localizeHref } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { fetchSlugs, formatDate, getCategory, getPost, getPosts } from "@/lib/blog";
-import { htmlToText, prepareArticle } from "@/lib/blog-html";
-import { absoluteUrl, blogPostingSchema, breadcrumbSchema, graph, pageMetadata } from "@/lib/seo";
+import { extractFaq, htmlToText, prepareArticle } from "@/lib/blog-html";
+import { absoluteUrl, blogPostingSchema, breadcrumbSchema, faqSchema, graph, pageMetadata } from "@/lib/seo";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -73,6 +73,7 @@ async function PostContent({ params }: Pick<Props, "params">) {
   const relatedPosts = [...related, ...fill].slice(0, 3);
 
   const { html, headings } = prepareArticle(post.content ?? "");
+  const faq = extractFaq(html);
   const path = `/blog/${post.slug}`;
   const articleUrl = absoluteUrl(localizeHref(path, locale));
 
@@ -98,6 +99,7 @@ async function PostContent({ params }: Pick<Props, "params">) {
             ...(category ? [{ name: category.name, path: `/blog/category/${category.slug}` }] : []),
             { name: post.title, path },
           ]),
+          ...(faq.length ? [faqSchema(faq)] : []),
         )}
       />
 

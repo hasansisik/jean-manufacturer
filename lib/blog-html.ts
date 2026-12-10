@@ -56,5 +56,20 @@ export function prepareArticle(content: string): { html: string; headings: TocHe
   return { html, headings };
 }
 
+/**
+ * FAQ items for FAQPage structured data: every H3 that ends with a question
+ * mark, answered by the paragraphs (and lists) that follow it up to the next heading.
+ */
+export function extractFaq(html: string): { q: string; a: string }[] {
+  const faq: { q: string; a: string }[] = [];
+  const re = /<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h[234][\s>]|$)/gi;
+  for (const [, heading, body] of html.matchAll(re)) {
+    const q = htmlToText(heading);
+    const a = htmlToText(body);
+    if (/[?？]$/.test(q) && a) faq.push({ q, a });
+  }
+  return faq;
+}
+
 /** Plain text from HTML (for word counts and descriptions). */
 export const htmlToText = (html: string) => decode(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
