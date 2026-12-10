@@ -32,7 +32,13 @@ export async function generateMetadata(): Promise<Metadata> {
     publisher: company.legalName,
     formatDetection: { telephone: false, email: false, address: false },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
-    icons: { icon: "/icon.png", apple: "/apple-icon.png" },
+    icons: {
+      icon: [
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      ],
+      apple: "/apple-icon.png",
+    },
     title: {
       default: `${t.meta.title} | ${company.name}`,
       template: `%s | ${company.name}`,
